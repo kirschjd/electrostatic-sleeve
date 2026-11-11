@@ -25,7 +25,9 @@ Bent-pose check, tube bent through 45 degrees (`tools/bend_check.py`). "Edge str
 | John's test, low to high (lower bound) | 19 to 32 N/m | 17 N/m | 55 N/m |
 | Ideal theory, 1 kV on 25 µm film | 68 N/m | 17 N/m | 55 N/m |
 
-So on the clamping already observed, a spiral that bends cleanly holds about its own weight and not the 50 g. It reaches the goal only if real clamping is two to three times the observed lower bound, which is possible but unmeasured. A wider tube helps (80 mm across needs about 21 N/m with the same mass).
+**Correction (same day):** 10 mm is the ceiling, reached only as the winding gets infinitely tight. The two windings that pass the bend check overlap less: 5 mm (10 mm per turn) or 7.5 mm (5 mm per turn), which passes 10 to 24 N/m on observed clamping and 34 to 51 N/m in ideal theory. The overlap exists when the tube is straight and changes by only about 13 % at a 45 degree bend.
+
+So on the clamping already observed, a spiral that bends cleanly holds at best about its own weight and not the 50 g. It reaches the goal only if real clamping is two to three times the observed lower bound, which is possible but unmeasured. A wider tube helps (80 mm across needs about 21 N/m with the same mass).
 
 The assembly problem from the scores below also stands: winding a ribbon under tension scored outside the budget.
 
