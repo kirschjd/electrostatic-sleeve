@@ -37,6 +37,17 @@ Each phase ends in something that stands on its own. John opens each phase.
 | Cost | About 20 minutes of John's time. No print, no purchase if a hose is on hand. |
 | Kills the path if | The film kinks or creases across the ribbon even at 10 mm width, or the wrap cannot be made to stay in place by any simple means. |
 
+## Next physical step: clamping strength test (John will run it)
+
+| | |
+|---|---|
+| Question | How much shear does the film clutch really hold per area, in each facing? |
+| How | A small, measured overlap (suggest 50 x 20 mm) so that it does slip. Pull in the plane of the film with a scale or added weights until it slips. Once with both sheets metal the same way, once with the metals facing away from each other. Note any arcing and whether it dies down. |
+| Prediction (Claude) | Same-way: 2 to 7 N on that overlap (2 to 7 kPa). Facing away: about a quarter of that. |
+| Cost | John's time at the bench; no print. |
+| What it decides | Under about 2 kPa in the same-way facing: the spiral cannot reach the goal at 50 mm without a dozen courses. Above about 6 kPa: four to six courses are enough. |
+| Before powering | Name the supply and its current limit (safety rule in CLAUDE.md). |
+
 ## Phase 2 inputs from John (Nov 11)
 
 - Hardest film steps: **cutting precisely**, then aligning and placing. The film is so flexible that the structures fell apart before voltage could be applied.

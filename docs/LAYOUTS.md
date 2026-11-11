@@ -29,6 +29,31 @@ Bent-pose check, tube bent through 45 degrees (`tools/bend_check.py`). "Edge str
 
 So on the clamping already observed, a spiral that bends cleanly holds at best about its own weight and not the 50 g. It reaches the goal only if real clamping is two to three times the observed lower bound, which is possible but unmeasured. A wider tube helps (80 mm across needs about 21 N/m with the same mass).
 
+### Stacking layers (John, Nov 11) and the film's facing
+
+John's point: more layers (A B A B A B) add strength. That is right when each layer is its own full winding, laid like courses of bricks with the seams staggered: every interface between courses then carries load in parallel. The earlier line "however many layers are stacked" was wrong for this case; it is true only of one pair wound tighter.
+
+Skin load passed, 10 mm ribbon, each course half-covering the seams of the one below (needed: 17 N/m own weight, 55 N/m with 50 g):
+
+| Courses | Observed clamping, bare edges | Observed clamping, 1 mm metal-free edges | Ideal theory, bare edges |
+|---|---|---|---|
+| 2 | 10 to 16 N/m | 6 to 10 N/m | 34 N/m |
+| 4 | 28 to 48 | 17 to 29 | 102 |
+| 6 | 47 to 80 | 28 to 48 | 170 |
+| 8 | 66 to 112 | 40 to 67 | 238 |
+| 12 | 104 to 176 | 63 to 106 | 374 |
+
+Which way the metal faces decides whether stacking is possible:
+
+| Facing | Between the metals | Clamping in theory | Stacks beyond two courses? |
+|---|---|---|---|
+| All metal the same way | One film | Full | Yes, but John saw arcing in this arrangement, so edges need treating |
+| A metal in, B metal out (John's fix) | Two films | About a quarter | No: the next interface would be metal against metal, a short |
+
+So a stacked design needs all metal facing the same way plus a cure for the arcing, most likely metal-free edges as John suggests. Open: how to strip the edges of a narrow ribbon without precise handwork, and whether arcing clears itself by burning the metal back.
+
+Eight to twelve courses of about 15 turns each is far too much hand winding. It would need a winding jig, or a wider ribbon than the bend check currently allows.
+
 The assembly problem from the scores below also stands: winding a ribbon under tension scored outside the budget.
 
 ---
