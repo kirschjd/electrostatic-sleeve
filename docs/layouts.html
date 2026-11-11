@@ -41,11 +41,13 @@ td:not(:first-child), th:not(:first-child) { text-align: right; }
 .no { color: var(--bad); font-weight: 600; } .yes { color: var(--ok); font-weight: 600; }
 ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
 .note { font-size: 0.9rem; color: var(--muted); }
+.pair { flex: 1 1 300px; max-width: 420px; display: grid; gap: 8px; }
+.pair svg { max-width: 100%; }
 </style>
 <main>
   <header style="display:grid;gap:10px">
     <h1>Three ways to arrange the film</h1>
-    <p class="lede">Phase 2 of the electrostatic sleeve, Nov 11 2026. Nothing here is built. Every layout uses two pieces of film on a soft core and needs two electrical connections. Step times are estimates.</p>
+    <p class="lede">Phase 2 of the electrostatic sleeve, Nov 11 2026, updated after John's review. Two layouts are rejected because they kink when the tube bends. A tight spiral of narrow ribbon survives the bend check, with a strength problem.</p>
     <div class="key">
       <span style="--c:var(--hv)">Film A, high voltage</span>
       <span style="--c:var(--gnd)">Film B, ground</span>
@@ -54,7 +56,7 @@ ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
   </header>
 
   <section class="layout">
-    <h2>Jelly roll</h2>
+    <h2>Jelly roll: rejected</h2>
     <div class="row">
       <svg id="d-roll" viewBox="0 0 420 170" role="img" aria-label="Jelly roll: end view shows two films spiralling together around the core; side view shows one continuous wrap"></svg>
       <dl>
@@ -62,25 +64,26 @@ ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
         <div><dt>Bends when off by</dt><dd>Wrinkling on the inside of the bend. The film cannot slide along the length, so it may kink.</dd></div>
         <div><dt>Locks when on by</dt><dd>Freezing the whole stack. Strength not modelled.</dd></div>
         <div><dt>Assembly</dt><dd><span class="verdict ok">13 min, inside budget.</span> Everything happens flat on a table.</dd></div>
+        <div><dt>Bent 45°</dt><dd><span class="verdict bad">Fails.</span> John tested it: it kinks completely and hardly flexes.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="layout">
-    <h2>Double helix</h2>
+    <h2>Tight spiral (was the double helix)</h2>
     <div class="row">
-      <svg id="d-helix" viewBox="0 0 420 170" role="img" aria-label="Double helix: side view shows two ribbons wound as alternating diagonal bands"></svg>
+      <div class="pair"><svg id="d-straight" viewBox="0 0 270 120" role="img" aria-label="Side view of the straight tube: narrow bands of film A and B alternate along the tube, each half-covering the last"></svg><svg id="d-bent" viewBox="0 0 270 215" role="img" aria-label="Side view of the tube bent 45 degrees: the bands stay straight and tilt, spreading apart on the outside of the bend and bunching on the inside"></svg></div>
       <dl>
-        <div><dt>What it is</dt><dd>Two 60 mm ribbons wound as interleaved spirals, each turn overlapping its neighbours by 40 mm.</dd></div>
-        <div><dt>Bends when off by</dt><dd>Turns sliding over each other, about 7 mm per turn. Bending and twisting are coupled.</dd></div>
-        <div><dt>Locks when on by</dt><dd>40 mm overlaps. Margin 1.4 to 2.3 on the clamping you observed.</dd></div>
-        <div><dt>Assembly</dt><dd><span class="verdict bad">25 min, outside budget.</span> Winding under tension needs three hands and has freehand steps.</dd></div>
+        <div><dt>What it is</dt><dd>Two narrow ribbons, about 10 mm wide, wound side by side in a tight spiral so each turn half-covers the last. Each turn is nearly a ring.</dd></div>
+        <div><dt>Bends when off by</dt><dd>The rings tilting and telescoping. They spread apart on the outside of the bend and bunch up on the inside, and no film has to bend edgewise. This passes the 45° check only with narrow ribbon; the 60 mm ribbon first proposed would kink.</dd></div>
+        <div><dt>Locks when on by</dt><dd>Clamping each turn to the next. With 10 mm of overlap it holds about its own weight on the clamping you observed, not the 50 g.</dd></div>
+        <div><dt>Assembly</dt><dd><span class="verdict bad">Unsolved.</span> Winding scored outside the budget, and narrow ribbon means about 15 turns each.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="layout">
-    <h2>Two combs</h2>
+    <h2>Two combs: rejected</h2>
     <div class="row">
       <svg id="d-comb" viewBox="0 0 420 170" role="img" aria-label="Two combs: end view shows eight strips of film A with eight strips of film B on top, turned half a strip; side view shows lengthwise strips joined by a band at the root"></svg>
       <dl>
@@ -88,12 +91,13 @@ ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
         <div><dt>Bends when off by</dt><dd>Strips sliding lengthwise, freely. They need about 25 mm of spare length.</dd></div>
         <div><dt>Locks when on by</dt><dd>Shear between neighbouring strips. Margin 1.6 to 2.6 on the clamping you observed.</dd></div>
         <div><dt>Assembly</dt><dd><span class="verdict ok">26 min, inside budget.</span> Loose strip ends until the keeper bands are on.</dd></div>
+        <div><dt>Bent 45°</dt><dd><span class="verdict bad">Fails.</span> A strip on the side of the bend must bend edgewise: 5% edge strain, or 50 mm of sideways wander. John had found this by hand.</dd></div>
       </dl>
     </div>
   </section>
 
   <section style="display:grid;gap:12px">
-    <h2>Assembly scores</h2>
+    <h2>Assembly scores from the first comparison</h2>
     <div class="scroll">
       <table>
         <thead><tr><th></th><th>Jelly roll</th><th>Double helix</th><th>Two combs</th></tr></thead>
@@ -114,11 +118,11 @@ ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
   </section>
 
   <section style="display:grid;gap:12px">
-    <h2>Recommendation</h2>
+    <h2>Where this leaves it</h2>
     <ol>
-      <li>Drop the double helix. It is the only layout outside the budget.</li>
-      <li>Carry two forward: two combs as the main candidate, jelly roll as the baseline to beat.</li>
-      <li>Before printing anything, settle the bending question by hand. Scissor-cut film wrapped on any soft cylinder: does each one bend smoothly or kink? About 20 minutes, no power, no cost.</li>
+      <li>Only narrow film, about 10 mm wide, bends 45° without kinking.</li>
+      <li>Load passes between turns over at most one ribbon width, so narrow film limits strength. On the clamping observed so far it holds its own weight, not 50 g.</li>
+      <li>Ways out: measure the real clamping strength on a small flat piece, use a wider tube, or ease the tip load or the bend angle.</li>
     </ol>
   </section>
 </main>
@@ -150,15 +154,19 @@ ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
   el(s, "rect", { x: X0, y: Y0, width: W - 12, height: H, fill: HV, opacity: 0.85, rx: 3 });
   el(s, "rect", { x: X0 + 12, y: Y0, width: W - 12, height: H, fill: GND, opacity: 0.85, rx: 3 });
   el(s, "line", { x1: X0 + 12, y1: Y0 + 20, x2: X0 + W, y2: Y0 + 20, stroke: "var(--panel)", "stroke-width": 1.5 });
-  // Double helix
-  s = document.getElementById("d-helix"); base(s, "c-helix");
-  arc(s, CX, CY, 39, 0, 360, HV, 3); arc(s, CX, CY, 44, 0, 360, GND, 3); arc(s, CX, CY, 49, 0, 200, HV, 3);
-  var g = el(s, "g", { "clip-path": "url(#c-helix)" });
-  for (var i = -2; i < 8; i++) {
-    var x = X0 + i * 58;
-    el(g, "polygon", { points: [x, Y0 + H, x + 44, Y0 + H, x + 44 + 30, Y0, x + 30, Y0].join(" "), fill: HV, opacity: 0.85 });
-    el(g, "polygon", { points: [x + 29, Y0 + H, x + 73, Y0 + H, x + 103, Y0, x + 59, Y0].join(" "), fill: GND, opacity: 0.7 });
+  // Tight spiral, straight and bent 45 degrees. 1.5 px per mm; each turn is drawn as a rigid band.
+  var g, i, K = 1.5, RW = 12 * K, RD = 50 * K, N = 24, STEP = 150 * K / N;
+  function band(svg, x, y, deg, color) {
+    el(svg, "rect", { x: -RW / 2, y: -RD / 2, width: RW, height: RD, fill: color, opacity: 0.6, stroke: color, "stroke-width": 0.8,
+      transform: "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + deg.toFixed(1) + ")" });
   }
+  s = document.getElementById("d-straight");
+  for (i = 0; i < N; i++) band(s, 22 + (i + 0.5) * STEP, 50, 0, i % 2 ? GND : HV);
+  var t = el(s, "text", { x: 135, y: 112, "text-anchor": "middle", "class": "cap" }); t.textContent = "Straight: each turn half-covers the last";
+  s = document.getElementById("d-bent");
+  var RHO = 191 * K, X1 = 22, Y1 = 150;
+  for (i = 0; i < N; i++) { var a = (i + 0.5) * STEP / RHO; band(s, X1 + RHO * Math.sin(a), Y1 - RHO * (1 - Math.cos(a)), -a * 180 / Math.PI, i % 2 ? GND : HV); }
+  t = el(s, "text", { x: 135, y: 207, "text-anchor": "middle", "class": "cap" }); t.textContent = "Bent 45°: turns spread outside, bunch inside";
   // Two combs
   s = document.getElementById("d-comb"); base(s, "c-comb");
   for (i = 0; i < 8; i++) { arc(s, CX, CY, 40, i * 45 + 2, i * 45 + 43, HV, 3.5); arc(s, CX, CY, 47, i * 45 + 24.5, i * 45 + 65.5, GND, 3.5); }
