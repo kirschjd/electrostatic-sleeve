@@ -1,0 +1,19 @@
+{
+  "name": "Jelly roll",
+  "summary": "Two film sheets (A = high voltage, B = ground) laid on top of each other and rolled together around a soft core, like a film capacitor.",
+  "film_layers": 4,
+  "connections": 2,
+  "arc_edge_m": 1.4,
+  "printed_parts": ["soft core", "root ring", "straightedge cutting guide", "2 keeper bands"],
+  "steps": [
+    {"action": "cut",     "part": "sheets A and B, 150 x 330 mm", "located_by": "printed straightedge", "hands": 2, "film_supported": true,  "tol_mm": 3, "repeat": 4, "per_layer_pair": false},
+    {"action": "edge",    "part": "all cut edges", "located_by": "edge tool", "hands": 2, "film_supported": true, "tol_mm": 2, "metres": 1.4, "repeat": 1, "per_layer_pair": false},
+    {"action": "place",   "part": "A on table, B on top, offset 10 mm both ways", "located_by": "printed corner stops", "hands": 2, "film_supported": true, "tol_mm": 3, "repeat": 2, "per_layer_pair": false},
+    {"action": "tape",    "part": "leading edges to core", "located_by": "core end face", "hands": 2, "film_supported": true, "tol_mm": 3, "repeat": 1, "per_layer_pair": false},
+    {"action": "wind",    "part": "roll core across the table, 2 turns", "located_by": "table and core", "hands": 2, "film_supported": true, "tol_mm": 3, "turns": 2, "repeat": 1, "per_layer_pair": false},
+    {"action": "slide",   "part": "keeper bands", "located_by": "self", "hands": 2, "film_supported": true, "tol_mm": 10, "repeat": 2, "per_layer_pair": false},
+    {"action": "clamp",   "part": "root ring over A's exposed edge", "located_by": "core", "hands": 2, "film_supported": true, "tol_mm": 3, "repeat": 1, "per_layer_pair": false},
+    {"action": "connect", "part": "lead to A at root; lead to B at tip, run back along the sleeve", "located_by": "ring", "hands": 2, "film_supported": true, "tol_mm": 5, "repeat": 2, "per_layer_pair": false},
+    {"action": "check",   "part": "multimeter: A to B open", "located_by": "-", "hands": 2, "film_supported": true, "tol_mm": 0, "repeat": 1, "per_layer_pair": false}
+  ]
+}

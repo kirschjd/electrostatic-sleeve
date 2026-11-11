@@ -8,8 +8,9 @@ Every known problem, rated. **Killer** = ends the path if true. **Overcomable** 
 | The compression side of the bent sleeve wrinkles or buckles | Unknown | Film cannot be pushed. Not covered by the phase 1 calculation | Phase 2: each layout must say what carries compression |
 | Film assembly is too slow or fiddly for one person | Unknown, the main risk | Involute guide pair (Sep 15): assembly too hard. John: precise cutting was hardest, then aligning and placing; structures fell apart before voltage could be applied | Phases 2 and 3 |
 | The sleeve is not limp when off, or creases | Unknown | The pleated-star sheath creased locally (~Sep 28) | Phase 2 layout choice, phase 5 |
-| Edge arcing between film layers | Overcomable *(inferred)* | Heavy edge arcing on Sep 18. Usual fix is an unmetallized margin or insulated edge | Phase 4 |
+| Edge arcing between film layers | Overcomable *(inferred)* | Heavy edge arcing on Sep 18, yet the clutch held. At a cut edge the two metals are one film thickness apart through air. Fixes: let it burn back, tape, or a metal-free margin | Phase 4 |
+| No soft core design that is limp, round and crush-resistant | Unknown | Needed by every layout in `LAYOUTS.md`; not designed | After the layout is chosen |
 | Wiring high voltage and ground to many layers | Unknown | Rigs used bus wires; never tested at full layer count | Phase 2 (it is part of the assembly script) |
-| High-voltage safety at the bench | Overcomable | ~2 kV *(inferred from earlier work)*; supply and current limit not recorded here | Named in each powered test before it runs |
+| High-voltage safety at the bench | Overcomable | Supply is a 5 V to 1 kV transformer kit (John); part number and current limit unknown | Named in each powered test before it runs |
 | Conductive TPU as the clutch surface | Killer for that path | Weak clamping on TPU (John). Expected: the surface is rough and the coating thick *(inferred)* | Closed: decision 4 |
 | Two-material TPU print quality | Overcomable but too costly | A quarter of arcs failed, stringing; dozens of iterations expected | Closed: decision 4 |

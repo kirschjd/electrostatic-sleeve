@@ -44,7 +44,7 @@ It grew from idea threads into prototype tests into a project, with no single pl
 
 ## Safety
 
-The clutch runs at about 2 kV *(from the earlier film work)*. Treat every powered test as a high-voltage test: the supply and its current limit are named in the test's write-up before John runs it.
+The clutch runs at about 1 kV (John's supply). Treat every powered test as a high-voltage test: the supply and its current limit are named in the test's write-up before John runs it.
 
 ## Printing
 
@@ -67,7 +67,8 @@ python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with Jo
 ```
 CLAUDE.md
 TODO.md
-docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, HOLD_CALCULATION
+docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, HOLD_CALCULATION, LAYOUTS, MATERIALS
+assembly/  one assembly script per candidate layout (scored by tools/assembly_score.py)
 models/    SCAD for current work only
 tools/     calculation and checking scripts
 prints/    .3mf + log line for each job sent to the printer

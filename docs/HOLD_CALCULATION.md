@@ -16,7 +16,7 @@ Tube 150 x 50 mm held horizontally at one end, 50 g at the tip, sleeve mass esti
 | Total tension the skin must carry | about 2.7 N |
 | What John's flat film test held without slipping | 133 to 222 N (30 to 50 lbf over ~6 x 18 in) |
 | Clamping shear from that test | at least 1.9 to 3.2 kPa (a lower bound: it never slipped) |
-| Clamping shear in ideal theory (2 kV, 25 µm PET, friction 0.3) | 27 kPa |
+| Clamping shear in ideal theory (1 kV, 25 µm PET, friction 0.3) | 6.8 kPa |
 
 Load passes from one piece of film to the next by clamped shear over an overlap. What matters is **overlap length x number of clamped faces** at each hand-over:
 
@@ -24,7 +24,7 @@ Load passes from one piece of film to the next by clamped shear over an overlap.
 |---|---|
 | John's test, low end | 57 mm |
 | John's test, high end | 34 mm |
-| Ideal theory | 4 mm |
+| Ideal theory | 16 mm |
 
 So a design with, say, 20 mm overlaps shared by 2 to 4 faces holds the goal on already-observed clamping. Short overlaps with a single face (5 to 10 mm) do not, unless the clamping is well above the observed lower bound.
 
@@ -39,6 +39,6 @@ So a design with, say, 20 mm overlaps shared by 2 to 4 faces holds the goal on a
 1. **The compression side.** The bottom of a bent tube is pushed, and film cannot be pushed without wrinkling. Something must carry compression: the clamped stack's own stiffness, the wall's curvature, or printed structure. This depends on the layout and is the main open question for phase 2.
 2. **How the sleeve bends when off.** A closed film tube kinks instead of bending smoothly. The layout has to let pieces slide.
 3. **Real contact.** Air gaps and wrinkles cut clamping far below ideal theory. John's test already includes them for flat film; a curved sleeve may be worse.
-4. **Electrical limits.** 2 kV across 25 µm is 80 V/µm. Thinner film (emergency blanket is around 12 µm *(inferred)*) at the same voltage is much closer to breakdown.
+4. **Film facts.** The film's material and thickness are unknown; thinner film clamps harder at the same voltage.
 
-Inputs that are guesses: friction 0.3, 30 g for structure, 2 kV, 25 µm film.
+Inputs that are guesses: friction 0.3, 30 g for structure, 25 µm PET film. The supply is 1 kV (John, Nov 11); the first version of this page assumed 2 kV.

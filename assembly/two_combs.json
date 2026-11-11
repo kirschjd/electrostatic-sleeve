@@ -1,0 +1,20 @@
+{
+  "name": "Two combs",
+  "summary": "Two film sheets each slit into 8 lengthwise strips that stay joined by an uncut band at the root. Wrapped around a soft core with comb B turned half a strip, so every strip overlaps two of the other comb.",
+  "film_layers": 2,
+  "connections": 2,
+  "arc_edge_m": 4.8,
+  "printed_parts": ["soft core", "hanging stand", "root ring with two contact bands", "multi-blade slitting guide", "3 keeper bands"],
+  "steps": [
+    {"action": "cut",     "part": "sheets A and B, 160 x 200 mm", "located_by": "printed straightedge", "hands": 2, "film_supported": true, "tol_mm": 3, "repeat": 4, "per_layer_pair": true},
+    {"action": "slit",    "part": "7 slits per sheet in one pull, stopping 20 mm short of the root band", "located_by": "multi-blade guide", "hands": 2, "film_supported": true, "tol_mm": 2, "repeat": 2, "per_layer_pair": true},
+    {"action": "edge",    "part": "slit edges", "located_by": "edge tool", "hands": 2, "film_supported": true, "tol_mm": 2, "metres": 4.8, "repeat": 1, "per_layer_pair": true},
+    {"action": "place",   "part": "core on stand, root end up, so strips hang straight", "located_by": "stand", "hands": 1, "film_supported": true, "tol_mm": 5, "repeat": 1, "per_layer_pair": false},
+    {"action": "wrap",    "part": "comb A band around root, tape", "located_by": "ring shoulder", "hands": 2, "film_supported": false, "tol_mm": 3, "repeat": 1, "per_layer_pair": true},
+    {"action": "wrap",    "part": "comb B band over A, turned half a strip, 10 mm lower", "located_by": "index marks on ring", "hands": 2, "film_supported": false, "tol_mm": 4, "repeat": 1, "per_layer_pair": true},
+    {"action": "clamp",   "part": "root ring over both bands", "located_by": "core", "hands": 2, "film_supported": true, "tol_mm": 3, "repeat": 1, "per_layer_pair": false},
+    {"action": "slide",   "part": "keeper bands up over the hanging strips", "located_by": "self", "hands": 2, "film_supported": false, "tol_mm": 10, "repeat": 3, "per_layer_pair": false},
+    {"action": "connect", "part": "leads to A and B, both at root", "located_by": "ring", "hands": 2, "film_supported": true, "tol_mm": 5, "repeat": 2, "per_layer_pair": false},
+    {"action": "check",   "part": "multimeter: A to B open", "located_by": "-", "hands": 2, "film_supported": true, "tol_mm": 0, "repeat": 1, "per_layer_pair": false}
+  ]
+}

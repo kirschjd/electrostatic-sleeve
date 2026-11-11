@@ -19,13 +19,13 @@ Each phase ends in something that stands on its own. John opens each phase.
 | # | Phase | Who | Ends with | Stop if |
 |---|---|---|---|---|
 | 0 | Restructure | Claude | This repo layout, agreed | Done Nov 11 2026 |
-| 1 | Hold calculation | Claude | A script: sleeve geometry + clamping strength in, load held out. A verdict on the goal test | Calculated Nov 11 2026: not killed. See `HOLD_CALCULATION.md`. Awaiting John's review |
+| 1 | Hold calculation | Claude | A script: sleeve geometry + clamping strength in, load held out. A verdict on the goal test | Done Nov 11 2026: not killed. See `HOLD_CALCULATION.md` |
 | 2 | Assembly on paper | Claude, John reviews | Two or three film layouts, each with an assembly script and a score. One chosen | No layout scores inside the budget |
 | 3 | One-step dry run | John, ~15 min | The chosen layout's repeated step done and timed, in paper then film, on a printed jig | The real step takes far longer than scored and no jig change fixes it |
 | 4 | Flat clutch coupon | John | A small flat clutch made by the chosen process. Holds? Arcs? | Clamping too weak for the phase 1 number |
 | 5 | Full sleeve | John | The goal test | |
 
-**Current phase: 1, calculated, awaiting John's review. Phase 2 not yet opened.**
+**Current phase: 2, opened by John Nov 11. Three layouts scored in `LAYOUTS.md`; awaiting John's choice.**
 
 ## Phase 2 inputs from John (Nov 11)
 

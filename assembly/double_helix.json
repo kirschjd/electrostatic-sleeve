@@ -1,0 +1,18 @@
+{
+  "name": "Double helix",
+  "summary": "Two 60 mm ribbons (A and B) wound as interleaved spirals around a soft core at 40 mm pitch, each turn overlapping its neighbours by 40 mm.",
+  "film_layers": 3,
+  "connections": 2,
+  "arc_edge_m": 2.9,
+  "printed_parts": ["soft core with a pitch ridge", "root ring", "ribbon slitter", "spiral keeper"],
+  "steps": [
+    {"action": "slit",    "part": "two ribbons 60 x 730 mm, cut across the roll", "located_by": "printed slitter", "hands": 2, "film_supported": true, "tol_mm": 2, "repeat": 3, "per_layer_pair": false},
+    {"action": "edge",    "part": "all cut edges", "located_by": "edge tool", "hands": 2, "film_supported": true, "tol_mm": 2, "metres": 2.9, "repeat": 1, "per_layer_pair": false},
+    {"action": "clamp",   "part": "ribbon start in root ring at the helix angle", "located_by": "angled slot in ring", "hands": 2, "film_supported": false, "tol_mm": 2, "repeat": 2, "per_layer_pair": true},
+    {"action": "wind",    "part": "ribbon along the pitch ridge, under light tension", "located_by": "pitch ridge", "hands": 3, "film_supported": false, "tol_mm": 3, "turns": 4.5, "repeat": 2, "per_layer_pair": true},
+    {"action": "tape",    "part": "ribbon end at tip", "located_by": "freehand", "hands": 3, "film_supported": false, "tol_mm": 3, "repeat": 2, "per_layer_pair": true},
+    {"action": "wind",    "part": "spiral keeper over the ribbons", "located_by": "self", "hands": 2, "film_supported": true, "tol_mm": 10, "turns": 4, "repeat": 1, "per_layer_pair": false},
+    {"action": "connect", "part": "leads to A and B, both at root", "located_by": "ring", "hands": 2, "film_supported": true, "tol_mm": 5, "repeat": 2, "per_layer_pair": false},
+    {"action": "check",   "part": "multimeter: A to B open", "located_by": "-", "hands": 2, "film_supported": true, "tol_mm": 0, "repeat": 1, "per_layer_pair": false}
+  ]
+}

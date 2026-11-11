@@ -13,3 +13,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 11.** Project moved into this repo and restructured. Printed TPU sheath abandoned; back to film.
 - **Nov 11.** John recalled the film clamping test: about 6 x 18 in of overlap, could not be pulled apart by hand, roughly 30 to 50 lbf without slipping.
 - **Nov 11.** Phase 1 hold calculation run (`tools/hold_model.py`). Clamping strength is not the limit for the goal tube; the compression side and assembly are. See `HOLD_CALCULATION.md`.
+- **Nov 11.** Phase 2 opened. Three film layouts written as assembly scripts and scored (`LAYOUTS.md`). John's materials recorded (`MATERIALS.md`): 1 m roll of one-side metallized film, 1 kV supply.

@@ -29,7 +29,7 @@ LBF, INCH = 4.448, 0.0254
 area_john = (6 * INCH) * (18 * INCH)          # John's recalled test: ~6 x 18 in
 tau_john_low = 30 * LBF / area_john           # held 30-50 lbf WITHOUT slipping,
 tau_john_high = 50 * LBF / area_john          # so both are lower bounds
-V, eps_r, mu = 2000.0, 3.2, 0.3               # 2 kV across one 25 um PET film, friction guess
+V, eps_r, mu = 1000.0, 3.2, 0.3               # John's supply is 1 kV; film assumed 25 um PET (unmeasured), friction guess
 EPS0 = 8.854e-12
 field = V / (film_um * 1e-6)
 pressure_ideal = 0.5 * EPS0 * eps_r * field ** 2
@@ -58,7 +58,7 @@ print(f"  total skin tension     {skin_force:.1f} N   (John's flat test held >= 
 print("CLAMPING SHEAR AVAILABLE")
 cases = (("John's test, low (lower bound)", tau_john_low),
          ("John's test, high (lower bound)", tau_john_high),
-         (f"ideal theory, 2 kV / {film_um:.0f} um PET, mu {mu}", tau_ideal))
+         (f"ideal theory, {V/1e3:.0f} kV / {film_um:.0f} um PET, mu {mu}", tau_ideal))
 for name, tau in cases:
     print(f"  {name:<42} {tau/1e3:6.1f} kPa")
 print(f"  (field {field/1e6:.0f} V/um, ideal clamping pressure {pressure_ideal/1e3:.0f} kPa)")
