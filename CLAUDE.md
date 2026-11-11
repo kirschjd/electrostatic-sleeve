@@ -1,99 +1,81 @@
-# Electrostatic Sleeve
+# Electrostatic Sleeve: context for Claude
 
-Read this file first, every session. Then `TODO.md`, `docs/EXPERIMENTS.md` and `docs/OPEN_QUESTIONS.md`.
+Read this file first, every session. Then, in order:
 
-Started Nov 11 2026 from a handoff distilled out of the claude.ai project "Electrostatic Sleeve" (project_brief.md, experiment_protocol.md, the SCAD knowledge files), Claude memory, and the Claude Code print sessions on the Mac Mini. Lines marked *(inferred)* are reconstructions; check them with John before relying on them. **GAP** marks a record that is missing.
+1. `docs/PLAN.md`: the goal test, the phases, and the current phase
+2. `docs/DECISIONS.md`: what has been decided and why (authoritative)
+3. `docs/RISKS.md`: every known problem, rated idea-killer / overcomable / unknown
+4. `TODO.md`: tagged tasks
 
-## What this is
+These files are the single source of truth. A decision made in a chat is not real until it is in `docs/DECISIONS.md`.
 
-An everting vine-robot arm whose sheath stiffens on command by electrostatic layer jamming. This repo covers the **sheath** (the "electrostatic sleeve"): a tube that is **flexible when off, rigid when on, with no preferred rigid shape**.
+## The project in one paragraph
 
-The wider arm has four sub-projects: sheath, head, spool base, control. Interconnect (getting HV and ground along an everting tube) has no owner yet.
+John wants a **sleeve that can hold a static position**: a tube that is limp when switched off and, when switched on, holds a bent pose against its own weight plus a small tip load. It stiffens by electrostatic clamping between layers of metallized film. That is the whole project. The exact goal test is in `docs/PLAN.md`.
 
-Go/no-go gate for the whole arm: a **jammed-tube cantilever test** (does a powered sheath hold a useful tip load as a cantilever?).
+## Boundary
 
-## Architecture decisions (short; reasons in docs/DESIGN_HISTORY.md)
+| In scope | Out of scope (see `docs/PARKED.md`) |
+|---|---|
+| The sleeve and its goal test | Vine robot: eversion, head, spool base, control |
+| The film clutch: layout, edges, wiring | Getting power along an everting tube |
+| A film assembly process that John can do alone and that a file can describe | A printed TPU sheath (tried, abandoned) |
+| Printed structure, jigs and fixtures | The rotating rope display (John's own idea, not this project, not Claude's to work on) |
+| Calculations and scripts that check a design before anything is built | |
 
-- Electrostatic jamming, not pneumatic. Pneumatics rejected early.
-- C-section (slit) tube so the sheath can open and evert.
-- Plates are **involute** sections: neighbour gap = a·Δψ, constant from hub to rim, so plates nest at uniform spacing.
-- Since mid-Oct 2026: a **monolithic printed involute sheath** instead of hand-laid film plates.
-  - Each plate is an involute helicoid: every slice is the same involute set, rotated. One full 360° turn per length L, so bending needs about zero plate stretch.
-  - Printed upright, no supports. Overhang angle β with tan β = 2πa/L must stay ≤ 45°.
-  - Material changes only at layer heights: insulating bottom wheel, conductive free length, insulating top flare and wheel. No layer ever needs two materials.
-  - The top flare closes gaps at 45° and **must be insulating** or it shorts every plate.
-  - Wiring: GND ring at the bottom on even plates, HV ring at the top on odd plates (via 45° ramps).
-  - Dielectric = latex coating on the conductive TPU plates, spun on a drill mandrel (spin_plug) to drain excess.
-- Earlier film-era rigs (Sep to Oct 12): Kapton aluminized one side, individual plates, metal all facing the same way. Kept as history; not the current path.
+If work drifts outside the left column, stop and say so.
 
-## Key parameters and limits
+## Why the project was restructured (Nov 11 2026)
 
-- Printer: Bambu P2S with AMS. Bed 256 mm.
-- Materials: conductive TPU (plates), insulating filament (wheels, flare), PLA for shape tests.
-- Min printable slice gap: 0.6 mm (warn under 1.0). From the v5 ladder: 0.6 mm bridges; 0.77 mm judged a latex/stringing short risk. Working range about 1.0 to 3 mm.
-- True gap = slice gap × cos β.
-- Zip pressure ∝ 1/gap², so small gaps matter.
-- Unsupported TPU walls degrade by about 6 cm of height: keep support tab rows ≤ 10 mm apart (E6).
-- TPU cannot change material mid-layer on the P2S; any two-material print needs a manual (pause or firmware) filament swap at a layer height.
-- Geometry reference: a flat radial plate tolerates about 25° of twist at 1% strain; the involute flat pattern overlaps itself above about 400° of twist; length mismatch scales as 2 sin(Φ/2)/Φ.
-- Typical v5 parameters: 24 plates (12 GND, 12 HV), 4 reps per gap step. Earlier full-size: a = 22, r1 = 26, R = 56, L = 150.
-- Film-era targets: about 20 layers of 25 µm metallized PET at about 2 kV.
+It grew from idea threads into prototype tests into a project, with no single plan. It was slow, the goal was never pinned down, and the last physical test (a two-material TPU print) failed after about 10 printer hours and 3 to 4 of John's. Claude also drifted from what John wanted, numbering experiments E1 to E8 when he just wanted a sleeve that holds a position. The rules below exist to stop each of those from happening again.
 
-## Working conventions (John's)
+## Working rules
 
-- **Say the mode explicitly** at the start of any piece of work: brainstorm (theory), putting into practice (design), or experiment.
-- **Experiments are defined procedures with checklists**: goal, setup, steps, what to measure, pass/fail, result. Use the template in docs/EXPERIMENTS.md. Run types: characterization, proof of concept, shakedown.
-- Pre-CAD checklist before modelling; verify geometry after (intersections, connectivity, manifold, visual check, parameter range).
-- **Visuals over prose.** Prefer a picture, a render or a table to paragraphs.
-- Pushback welcome. Flag a weak assumption rather than build on it.
-- Mark anything inferred as inferred.
+- **One phase at a time.** Work only on the current phase in `docs/PLAN.md`. John opens the next phase.
+- **Calculate before building.** No part is made until a calculation or script says it should work, and the prediction is written down first.
+- **Assembly is designed, not assumed.** Every design comes with an assembly script (`docs/PLAN.md`, phase 2) that is scored before anything is cut or printed. Film assembly difficulty is what pushed the project off film once already.
+- **Every physical test has a budget.** Before John touches anything, write: the question, the predicted result, the cost (printer hours, John hours, dollars), and what result would kill the path. Small coupons before full parts.
+- **John's time is the scarce resource.** He does all physical work alone. Batch physical requests. Prefer a change in software to a change at the bench.
+- **Failure reports are cheap.** A photo and two lines from John are enough. Claude writes the entry in `docs/LOG.md` and updates `docs/RISKS.md`.
+- **No sycophancy, no weeds.** When a problem appears, rate it in `docs/RISKS.md` as idea-killer, overcomable or unknown, with the evidence. Say plainly when an idea looks bad. Do not polish details of a design whose killer risks are still unknown.
+- **Plain names.** No experiment numbers, no "modes". Log entries have a date and a sentence saying what was tried.
+- **Mark guesses.** Anything not measured or read directly is marked *(inferred)*.
+- **Visuals over prose.** Prefer a picture, a render or a table.
 
-## Printing rules
+## Safety
 
-Printing goes through the shared workshop, `~/Projects/3d-printing`. **Read its `CLAUDE.md` before printing**; the pipeline, printer and TPU hand-swap knowledge live there and are not copied here.
+The clutch runs at about 2 kV *(from the earlier film work)*. Treat every powered test as a high-voltage test: the supply and its current limit are named in the test's write-up before John runs it.
 
-- Call its scripts by absolute path, with an explicit output path so nothing lands in the workshop's `stl/` or `sliced/`:
-  ```sh
-  W=~/Projects/3d-printing
-  /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD -o build/stl/NAME.stl models/sheath/NAME.scad
-  $W/scripts/slice.sh "$PWD/build/stl/NAME.stl" "$PWD/build/sliced/NAME.3mf"
-  python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with John's go-ahead
-  ```
-- Slice only through `slice.sh`. `AMS_SLOT` accepts a list such as `2,1`; `SWITCH_Z` sets an AMS two-colour layer switch.
-- Two TPUs (insulating + conductive) go on the hand-fed external spool with `HANDSWAP_Z`, not `SWITCH_Z`. Ladder v5: insulating 0-4, conductive 4-104, insulating 104-108, so `HANDSWAP_Z=4.2,104.2`, export `part="all"`. A model change at z = H needs swap Z = H + one layer.
+## Printing
+
+Printing goes through the shared workshop, `~/Projects/3d-printing`. **Read its `CLAUDE.md` before printing**; pipeline and printer knowledge live there and are not copied here.
+
+```sh
+W=~/Projects/3d-printing
+/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD -o build/stl/NAME.stl models/NAME.scad
+$W/scripts/slice.sh "$PWD/build/stl/NAME.stl" "$PWD/build/sliced/NAME.3mf"
+python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with John's go-ahead
+```
+
 - Always ask which filament or colour before printing.
-- Never start a print without John's explicit go-ahead, and confirm the plate is clear.
-- Textured PEI plate by default.
-- Keep SCAD parametric. Change a file in place and rely on git history; no new `_vN` copies (the existing versioned names stay).
-- Before any electrical test, remove the sacrificial support cage (it is conductive and shorts everything).
+- Never start a print without John's explicit go-ahead for that part, and confirm the plate is clear.
+- Keep SCAD parametric. Change files in place and rely on git; no `_v2` copies.
+- For a job actually printed, commit its `.3mf` and a log line to `prints/`.
 
 ## File layout
 
-Private repo `kirschjd/electrostatic-sleeve`, at `~/Projects/electrostatic-sleeve` on the Mac Mini.
-
 ```
-electrostatic-sleeve/
-  CLAUDE.md
-  TODO.md                 tagged tasks ([claude] / [remote] / [home])
-  docs/
-    DESIGN_HISTORY.md     dated decisions with reasons
-    EXPERIMENTS.md        E-series log (goal, setup, result, status)
-    OPEN_QUESTIONS.md
-    FILE_SORTING.md       how the files were sorted out of 3d-printing on Nov 11
-  models/
-    sheath/               involute_gap_ladder (v1), _v3, _v5
-    fixtures/             spin_plug, clutch_walls
-    film-era/             wheel-rigs/, involute_guide_pair, sheath_confinement, sheath_ring_plate
-  prints/                 .3mf and a log line for each job actually sent to the printer
-  build/                  git-ignored: stl/ and sliced/ working output
+CLAUDE.md
+TODO.md
+docs/      PLAN, DECISIONS, RISKS, LOG, PARKED
+models/    SCAD for current work only
+tools/     calculation and checking scripts
+prints/    .3mf + log line for each job sent to the printer
+build/     git-ignored working output
+archive/   everything from before the restructure (read-only history)
+  docs/    the Nov 11 handoff, old design history and experiment tables
+  models/  printed-sheath/ (TPU path), film-era/ (rigs, rod-holder, guides)
+  build/   git-ignored: old STL and sliced files, only on the Mac Mini. Do not delete without asking.
 ```
 
-`build/` holds the STL and sliced files from every sleeve print up to Nov 4 2026, moved over from the workshop. It is not in git (some STLs exceed GitHub's 100 MB limit), so it exists only on the Mac Mini. Most of it regenerates from SCAD, but the parameter variants (`_ties`, `_v5_3line`, `_v5_coupons`), `involute_gap_ladder_uploaded.stl` and the slicer settings inside the `.3mf` files do not regenerate exactly. Do not delete it without asking.
-
-Not on disk yet (only in the claude.ai project): `involute_gap_ladder` v2 and v4, `involute_monolithic_bare.scad` and its v2, `experiment_protocol.md`, `project_brief.md`, `sheath_design_space.html`, `plate_templates.py`. See `TODO.md`.
-
-## Where else context lives
-
-- docs/ in this repo (history, experiments, open questions).
-- The claude.ai project "Electrostatic Sleeve" still holds the original brief, protocol, the files listed above and the "E1 upgraded conversation" chats.
-- `~/Projects/3d-printing/CLAUDE.md` for everything about the printer and pipeline.
+Nothing in `archive/` is authoritative. Pull a fact out of it into `docs/` only after checking it with John or marking it *(inferred)*.

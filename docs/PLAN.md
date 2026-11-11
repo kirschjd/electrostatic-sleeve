@@ -1,0 +1,43 @@
+# Plan
+
+## Goal test
+
+A tube about **150 mm long and 50 mm across** that:
+
+1. is limp when off (bends under its own weight or a light push),
+2. when switched on, **holds a bent pose** against its own weight plus a small tip load,
+3. can be assembled by John alone from a written assembly script.
+
+Tip load: draft **50 g** *(Claude's placeholder; phase 1 will show what is realistic, then John sets it)*.
+
+The project is done when this test passes. It can also stop at the end of any phase.
+
+## Phases
+
+Each phase ends in something that stands on its own. John opens each phase.
+
+| # | Phase | Who | Ends with | Stop if |
+|---|---|---|---|---|
+| 0 | Restructure | Claude | This repo layout, agreed | Done Nov 11 2026 |
+| 1 | Hold calculation | Claude | A script: sleeve geometry + clamping strength in, load held out. A verdict on the goal test | The goal tube cannot hold itself even with optimistic clamping |
+| 2 | Assembly on paper | Claude, John reviews | Two or three film layouts, each with an assembly script and a score. One chosen | No layout scores inside the budget |
+| 3 | One-step dry run | John, ~15 min | The chosen layout's repeated step done and timed, in paper then film, on a printed jig | The real step takes far longer than scored and no jig change fixes it |
+| 4 | Flat clutch coupon | John | A small flat clutch made by the chosen process. Holds? Arcs? | Clamping too weak for the phase 1 number |
+| 5 | Full sleeve | John | The goal test | |
+
+**Current phase: 1, not yet opened.**
+
+## Phase 2 method: checking assembly without building it
+
+Proposed by Claude, Nov 11. John is open to other ideas, so treat this as a first version.
+
+A physics simulation of handling thin film (floppy, static-clingy) is not trustworthy enough to be worth building *(Claude's judgement)*. Instead:
+
+1. **Assembly script.** Each candidate design gets a file listing every step in order, using a small fixed vocabulary (cut, place, slide, fold, wind, tape, connect). Each step records: the part, what locates it (a jig feature, or "freehand"), hands needed, whether the film is supported, the alignment it needs, and how many times it repeats.
+2. **Score.** A script reads the file and reports: total steps, steps that repeat per layer, freehand steps, steps on unsupported film, steps needing more than two hands, tightest alignment against what the jig can give, and estimated time from standard per-step times (the Design for Assembly method).
+3. **Geometry check.** Where a part has to be inserted, a script checks in CAD that it can reach its place without colliding.
+4. **Calibrate.** Phase 3 times one real step. That number replaces the standard time, and the score is rerun.
+
+Budget for a passing design *(draft, John to set)*: under 1 hour of assembly, no freehand film steps, nothing needing more than two hands.
+
+The strongest lever is likely the layout itself: a design where the film is **one continuous piece** (a wound or folded strip) has an assembly effort that does not grow with the number of layers *(inferred, to be tested in phase 2)*.
