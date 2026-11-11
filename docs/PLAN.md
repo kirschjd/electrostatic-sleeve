@@ -42,10 +42,10 @@ Each phase ends in something that stands on its own. John opens each phase.
 | | |
 |---|---|
 | Question | How much shear does the film clutch really hold per area, in each facing? |
-| How | A small, measured overlap (suggest 50 x 20 mm) so that it does slip. Pull in the plane of the film with a scale or added weights until it slips. Once with both sheets metal the same way, once with the metals facing away from each other. Note any arcing and whether it dies down. |
-| Prediction (Claude) | Same-way: 2 to 7 N on that overlap (2 to 7 kPa). Facing away: about a quarter of that. |
+| How | A small, measured overlap (suggest 50 x 20 mm) so that it does slip. Pull in the plane of the film with a scale or added weights until it slips. Once one-film, once two-film (names in CLAUDE.md). Note any arcing and whether it dies down. |
+| Prediction (Claude) | One-film: 2 to 7 N on that overlap (2 to 7 kPa). Two-film: about a quarter of that. |
 | Cost | John's time at the bench; no print. |
-| What it decides | Under about 2 kPa in the same-way facing: the spiral cannot reach the goal at 50 mm without a dozen courses. Above about 6 kPa: four to six courses are enough. |
+| What it decides | Under about 2 kPa one-film: the spiral cannot reach the goal at 50 mm without a dozen courses. Above about 6 kPa: four to six courses are enough. |
 | Before powering | Name the supply and its current limit (safety rule in CLAUDE.md). |
 
 ## Phase 2 inputs from John (Nov 11)

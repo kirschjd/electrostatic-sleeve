@@ -47,10 +47,12 @@ Which way the metal faces decides whether stacking is possible:
 
 | Facing | Between the metals | Clamping in theory | Stacks beyond two courses? |
 |---|---|---|---|
-| All metal the same way | One film | Full | Yes, but John saw arcing in this arrangement, so edges need treating |
-| A metal in, B metal out (John's fix) | Two films | About a quarter | No: the next interface would be metal against metal, a short |
+| **One-film** (all metal the same way) | One film | Full | Yes, but John saw arcing in this arrangement, so edges need treating |
+| **Two-film** (A metal in, B metal out; John's fix) | Two films | About a quarter | No: the next interface would be metal against metal, a short |
 
-So a stacked design needs all metal facing the same way plus a cure for the arcing, most likely metal-free edges as John suggests. Open: how to strip the edges of a narrow ribbon without precise handwork, and whether arcing clears itself by burning the metal back.
+The "observed clamping" columns above come from John's 30 to 50 lb test, which was one-film.
+
+So a stacked design needs the one-film arrangement plus a cure for the arcing, most likely metal-free edges as John suggests. Open: how to strip the edges of a narrow ribbon without precise handwork, and whether arcing clears itself by burning the metal back.
 
 Eight to twelve courses of about 15 turns each is far too much hand winding. It would need a winding jig, or a wider ribbon than the bend check currently allows.
 

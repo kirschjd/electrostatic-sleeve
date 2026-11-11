@@ -44,6 +44,15 @@ It grew from idea threads into prototype tests into a project, with no single pl
 - **Mark guesses.** Anything not measured or read directly is marked *(inferred)*.
 - **Visuals over prose.** Prefer a picture, a render or a table.
 
+## Names
+
+The film is metallized on one side, so two sheets can meet in two ways. Use these names everywhere:
+
+| Name | Arrangement | Notes |
+|---|---|---|
+| **One-film** | Both sheets metal side facing the same way. One film sits between the two metals | Full clamping. Stacks to any number of layers. John's 30 to 50 lb test was one-film; he also saw arcing in it |
+| **Two-film** | Metal sides facing away from each other. Two films sit between the metals | About a quarter of the clamping in theory. One pair only: a third layer would put metal against metal |
+
 ## Safety
 
 The clutch runs at about 1 kV (John's supply). Treat every powered test as a high-voltage test: the supply and its current limit are named in the test's write-up before John runs it.
