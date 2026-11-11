@@ -1,0 +1,171 @@
+<title>Sleeve Film Layouts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; each layout is a drawing beside its facts, stacking on a phone; one comparison table at the end. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1b2330; --muted: #5c6878; --line: #d5dae2;
+  --hv: #d2552b; --gnd: #1f7f8c; --core: #b9c0cb; --ok: #2f7d4f; --bad: #b3372f;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14181f; --panel: #1c222b; --fg: #e6eaf0; --muted: #9aa5b4; --line: #323b48;
+  --hv: #ef7f55; --gnd: #4fb6c4; --core: #4a5463; --ok: #6cc08d; --bad: #ef7d74; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14181f; --panel: #1c222b; --fg: #e6eaf0; --muted: #9aa5b4; --line: #323b48;
+  --hv: #ef7f55; --gnd: #4fb6c4; --core: #4a5463; --ok: #6cc08d; --bad: #ef7d74; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: var(--display); font-size: 1.7rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 1.25rem; margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; color: var(--muted); }
+.key span::before { content: ""; display: inline-block; width: 22px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.layout { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.layout .row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+.layout svg { flex: 1 1 300px; max-width: 420px; width: 100%; height: auto; }
+.layout dl { flex: 1 1 260px; min-width: 0; margin: 0; display: grid; gap: 8px; }
+dt { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+dd { margin: 0; }
+.verdict { font-weight: 600; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.cap { font-size: 0.8rem; fill: var(--muted); font-family: var(--body); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+.no { color: var(--bad); font-weight: 600; } .yes { color: var(--ok); font-weight: 600; }
+ol { margin: 0; padding-left: 1.2em; max-width: 65ch; display: grid; gap: 8px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+</style>
+<main>
+  <header style="display:grid;gap:10px">
+    <h1>Three ways to arrange the film</h1>
+    <p class="lede">Phase 2 of the electrostatic sleeve, Nov 11 2026. Nothing here is built. Every layout uses two pieces of film on a soft core and needs two electrical connections. Step times are estimates.</p>
+    <div class="key">
+      <span style="--c:var(--hv)">Film A, high voltage</span>
+      <span style="--c:var(--gnd)">Film B, ground</span>
+      <span style="--c:var(--core)">Soft core</span>
+    </div>
+  </header>
+
+  <section class="layout">
+    <h2>Jelly roll</h2>
+    <div class="row">
+      <svg id="d-roll" viewBox="0 0 420 170" role="img" aria-label="Jelly roll: end view shows two films spiralling together around the core; side view shows one continuous wrap"></svg>
+      <dl>
+        <div><dt>What it is</dt><dd>Two sheets laid together and rolled up around the core, like a film capacitor.</dd></div>
+        <div><dt>Bends when off by</dt><dd>Wrinkling on the inside of the bend. The film cannot slide along the length, so it may kink.</dd></div>
+        <div><dt>Locks when on by</dt><dd>Freezing the whole stack. Strength not modelled.</dd></div>
+        <div><dt>Assembly</dt><dd><span class="verdict ok">13 min, inside budget.</span> Everything happens flat on a table.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="layout">
+    <h2>Double helix</h2>
+    <div class="row">
+      <svg id="d-helix" viewBox="0 0 420 170" role="img" aria-label="Double helix: side view shows two ribbons wound as alternating diagonal bands"></svg>
+      <dl>
+        <div><dt>What it is</dt><dd>Two 60 mm ribbons wound as interleaved spirals, each turn overlapping its neighbours by 40 mm.</dd></div>
+        <div><dt>Bends when off by</dt><dd>Turns sliding over each other, about 7 mm per turn. Bending and twisting are coupled.</dd></div>
+        <div><dt>Locks when on by</dt><dd>40 mm overlaps. Margin 1.4 to 2.3 on the clamping you observed.</dd></div>
+        <div><dt>Assembly</dt><dd><span class="verdict bad">25 min, outside budget.</span> Winding under tension needs three hands and has freehand steps.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="layout">
+    <h2>Two combs</h2>
+    <div class="row">
+      <svg id="d-comb" viewBox="0 0 420 170" role="img" aria-label="Two combs: end view shows eight strips of film A with eight strips of film B on top, turned half a strip; side view shows lengthwise strips joined by a band at the root"></svg>
+      <dl>
+        <div><dt>What it is</dt><dd>Two sheets each slit into 8 lengthwise strips that stay joined at the root. Comb B is turned half a strip, so each strip overlaps two of the other comb.</dd></div>
+        <div><dt>Bends when off by</dt><dd>Strips sliding lengthwise, freely. They need about 25 mm of spare length.</dd></div>
+        <div><dt>Locks when on by</dt><dd>Shear between neighbouring strips. Margin 1.6 to 2.6 on the clamping you observed.</dd></div>
+        <div><dt>Assembly</dt><dd><span class="verdict ok">26 min, inside budget.</span> Loose strip ends until the keeper bands are on.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>Assembly scores</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Jelly roll</th><th>Double helix</th><th>Two combs</th></tr></thead>
+        <tbody>
+          <tr><td>Steps, with repeats</td><td>15</td><td>14</td><td>17</td></tr>
+          <tr><td>Estimated minutes</td><td>13</td><td>25</td><td>26</td></tr>
+          <tr><td>Minutes added per extra layer pair</td><td>0</td><td>13</td><td>16</td></tr>
+          <tr><td>Steps on unsupported film</td><td>0</td><td>6</td><td>5</td></tr>
+          <tr><td>Freehand steps</td><td>0</td><td>2</td><td>0</td></tr>
+          <tr><td>Steps needing three hands</td><td>0</td><td>4</td><td>0</td></tr>
+          <tr><td>Cuts and slits</td><td>4</td><td>3</td><td>6</td></tr>
+          <tr><td>Cut edge that may need treating</td><td>1.4 m</td><td>2.9 m</td><td>4.8 m</td></tr>
+          <tr><td>Inside the budget</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Budget: 60 minutes, no freehand steps, no three-hand steps. All cuts are straight, made against a printed guide, with 2 to 3 mm of tolerance.</p>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>Recommendation</h2>
+    <ol>
+      <li>Drop the double helix. It is the only layout outside the budget.</li>
+      <li>Carry two forward: two combs as the main candidate, jelly roll as the baseline to beat.</li>
+      <li>Before printing anything, settle the bending question by hand. Scissor-cut film wrapped on any soft cylinder: does each one bend smoothly or kink? About 20 minutes, no power, no cost.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(svg, tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+  function cap(svg, x, text) { var t = el(svg, "text", { x: x, y: 164, "text-anchor": "middle", "class": "cap" }); t.textContent = text; }
+  function pt(cx, cy, r, deg) { var a = deg * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + "," + (cy + r * Math.sin(a)).toFixed(1); }
+  function arc(svg, cx, cy, r, a0, a1, color, w) {
+    var pts = []; for (var a = a0; a <= a1 + 0.01; a += 3) pts.push(pt(cx, cy, r, a));
+    el(svg, "polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "butt" });
+  }
+  function spiral(svg, cx, cy, r0, r1, turns, start, color) {
+    var pts = [], n = turns * 120; for (var i = 0; i <= n; i++) pts.push(pt(cx, cy, r0 + (r1 - r0) * i / n, start + 360 * turns * i / n));
+    el(svg, "polyline", { points: pts.join(" "), fill: "none", stroke: color, "stroke-width": 3 });
+  }
+  var HV = "var(--hv)", GND = "var(--gnd)", CORE = "var(--core)";
+  var CX = 78, CY = 76, X0 = 180, Y0 = 44, W = 220, H = 64;
+  function base(svg, id) {
+    el(svg, "circle", { cx: CX, cy: CY, r: 34, fill: CORE });
+    el(svg, "rect", { x: X0, y: Y0, width: W, height: H, fill: CORE, rx: 3 });
+    var clip = el(svg, "clipPath", { id: id }); el(clip, "rect", { x: X0, y: Y0, width: W, height: H, rx: 3 });
+    cap(svg, CX, "End view"); cap(svg, X0 + W / 2, "Side view, root at left");
+  }
+  // Jelly roll
+  var s = document.getElementById("d-roll"); base(s, "c-roll");
+  spiral(s, CX, CY, 38, 54, 2, 0, HV); spiral(s, CX, CY, 42, 58, 2, 0, GND);
+  el(s, "rect", { x: X0, y: Y0, width: W - 12, height: H, fill: HV, opacity: 0.85, rx: 3 });
+  el(s, "rect", { x: X0 + 12, y: Y0, width: W - 12, height: H, fill: GND, opacity: 0.85, rx: 3 });
+  el(s, "line", { x1: X0 + 12, y1: Y0 + 20, x2: X0 + W, y2: Y0 + 20, stroke: "var(--panel)", "stroke-width": 1.5 });
+  // Double helix
+  s = document.getElementById("d-helix"); base(s, "c-helix");
+  arc(s, CX, CY, 39, 0, 360, HV, 3); arc(s, CX, CY, 44, 0, 360, GND, 3); arc(s, CX, CY, 49, 0, 200, HV, 3);
+  var g = el(s, "g", { "clip-path": "url(#c-helix)" });
+  for (var i = -2; i < 8; i++) {
+    var x = X0 + i * 58;
+    el(g, "polygon", { points: [x, Y0 + H, x + 44, Y0 + H, x + 44 + 30, Y0, x + 30, Y0].join(" "), fill: HV, opacity: 0.85 });
+    el(g, "polygon", { points: [x + 29, Y0 + H, x + 73, Y0 + H, x + 103, Y0, x + 59, Y0].join(" "), fill: GND, opacity: 0.7 });
+  }
+  // Two combs
+  s = document.getElementById("d-comb"); base(s, "c-comb");
+  for (i = 0; i < 8; i++) { arc(s, CX, CY, 40, i * 45 + 2, i * 45 + 43, HV, 3.5); arc(s, CX, CY, 47, i * 45 + 24.5, i * 45 + 65.5, GND, 3.5); }
+  g = el(s, "g", { "clip-path": "url(#c-comb)" });
+  for (i = 0; i < 4; i++) el(g, "rect", { x: X0, y: Y0 + i * 16 + 0.75, width: W - 14, height: 14.5, fill: HV, opacity: 0.85 });
+  for (i = -1; i < 4; i++) el(g, "rect", { x: X0 + 12, y: Y0 + i * 16 + 8.75, width: W - 12, height: 14.5, fill: GND, opacity: 0.7 });
+  el(g, "rect", { x: X0, y: Y0, width: 12, height: H, fill: HV });
+  el(g, "rect", { x: X0 + 12, y: Y0, width: 12, height: H, fill: GND });
+})();
+</script>
