@@ -67,7 +67,7 @@ python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with Jo
 ```
 CLAUDE.md
 TODO.md
-docs/      PLAN, DECISIONS, RISKS, LOG, PARKED
+docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, HOLD_CALCULATION
 models/    SCAD for current work only
 tools/     calculation and checking scripts
 prints/    .3mf + log line for each job sent to the printer

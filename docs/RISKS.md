@@ -4,8 +4,9 @@ Every known problem, rated. **Killer** = ends the path if true. **Overcomable** 
 
 | Risk | Rating | Evidence | Resolved by |
 |---|---|---|---|
-| Film clamping is too weak to hold the goal tube | Unknown | Film clamped "strong" in the Sep 18 shear test; no number kept | Phase 1 calculation, then phase 4 coupon |
-| Film assembly is too slow or fiddly for one person | Unknown, the main risk | Involute guide pair (Sep 15): assembly too hard. Hand-laying plates is why the project left film | Phases 2 and 3 |
+| Film clamping is too weak to hold the goal tube | Overcomable on paper | Skin tension needed ~2.7 N; John's flat test held 133 to 222 N without slipping (at least 1.9 to 3.2 kPa). Needs 35 to 60 mm of overlap x faces | Phase 4 coupon confirms on the real layout |
+| The compression side of the bent sleeve wrinkles or buckles | Unknown | Film cannot be pushed. Not covered by the phase 1 calculation | Phase 2: each layout must say what carries compression |
+| Film assembly is too slow or fiddly for one person | Unknown, the main risk | Involute guide pair (Sep 15): assembly too hard. John: precise cutting was hardest, then aligning and placing; structures fell apart before voltage could be applied | Phases 2 and 3 |
 | The sleeve is not limp when off, or creases | Unknown | The pleated-star sheath creased locally (~Sep 28) | Phase 2 layout choice, phase 5 |
 | Edge arcing between film layers | Overcomable *(inferred)* | Heavy edge arcing on Sep 18. Usual fix is an unmetallized margin or insulated edge | Phase 4 |
 | Wiring high voltage and ground to many layers | Unknown | Rigs used bus wires; never tested at full layer count | Phase 2 (it is part of the assembly script) |

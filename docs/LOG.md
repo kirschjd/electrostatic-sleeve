@@ -11,3 +11,5 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Late Oct to early Nov.** Two-material TPU sheath print. Failed: about a quarter of the arcs did not print and split in handling; stringing between plates despite wider gaps. Flex and hand-feel were good. ~10 printer hours, 3 to 4 John hours, ~$10.
 - **Clamping comparison (date not recorded).** Strong on mylar film, weak on conductive TPU.
 - **Nov 11.** Project moved into this repo and restructured. Printed TPU sheath abandoned; back to film.
+- **Nov 11.** John recalled the film clamping test: about 6 x 18 in of overlap, could not be pulled apart by hand, roughly 30 to 50 lbf without slipping.
+- **Nov 11.** Phase 1 hold calculation run (`tools/hold_model.py`). Clamping strength is not the limit for the goal tube; the compression side and assembly are. See `HOLD_CALCULATION.md`.
