@@ -1,0 +1,7 @@
+# Regenerable working output (STL, sliced 3mf). Printed jobs are archived in prints/.
+build/
+*.stl
+*.gcode
+__pycache__/
+*.pyc
+.DS_Store
