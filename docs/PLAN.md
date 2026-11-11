@@ -27,6 +27,16 @@ Each phase ends in something that stands on its own. John opens each phase.
 
 **Current phase: 2, opened by John Nov 11. Two of three layouts rejected; a narrow spiral survives the bend check but is short on strength (`LAYOUTS.md`). No layout chosen yet.**
 
+## Proposed next physical step: spiral hand test (not yet agreed)
+
+| | |
+|---|---|
+| Question | Does a tight spiral of narrow film, wrapped on a flexible round support, bend 45 degrees without kinking, and do the turns stay put and return? |
+| How | Scissor-cut ribbon about 10 mm wide, wrapped by hand around any flexible hose or tube about 50 mm across, each turn half-covering the last, ends taped. No power. |
+| Prediction (Claude) | Bends without kinking. Turns spread on the outside and bunch on the inside. Likely trouble: turns loosen or do not return when straightened. |
+| Cost | About 20 minutes of John's time. No print, no purchase if a hose is on hand. |
+| Kills the path if | The film kinks or creases across the ribbon even at 10 mm width, or the wrap cannot be made to stay in place by any simple means. |
+
 ## Phase 2 inputs from John (Nov 11)
 
 - Hardest film steps: **cutting precisely**, then aligning and placing. The film is so flexible that the structures fell apart before voltage could be applied.
