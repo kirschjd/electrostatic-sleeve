@@ -25,7 +25,7 @@ Each phase ends in something that stands on its own. John opens each phase.
 | 4 | Flat clutch coupon | John | A small flat clutch made by the chosen process. Holds? Arcs? | Clamping too weak for the phase 1 number |
 | 5 | Full sleeve | John | The goal test | |
 
-**Current phase: 2, opened by John Nov 11. Three layouts scored in `LAYOUTS.md`; awaiting John's choice.**
+**Current phase: 2, opened by John Nov 11. Two of three layouts rejected; a narrow spiral survives the bend check but is short on strength (`LAYOUTS.md`). No layout chosen yet.**
 
 ## Phase 2 inputs from John (Nov 11)
 

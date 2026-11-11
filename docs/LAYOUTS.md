@@ -1,5 +1,38 @@
 # Phase 2: film layouts compared (Nov 11 2026)
 
+## Result after John's review (same day)
+
+**Jelly roll and two combs are rejected** (decisions 10 and 11); John had already tried both by hand. The comparison below is kept as the record. It checked the layouts straight only, which is why it missed this.
+
+Bent-pose check, tube bent through 45 degrees (`tools/bend_check.py`). "Edge strain" is what the strip's edges must stretch to stay on their path; about 0.5 % is taken as the limit *(Claude's guess)*.
+
+| Strip | Width | Edge strain | Wander if it runs straight | Verdict |
+|---|---|---|---|---|
+| Lengthwise, outside of the bend | 20 mm | 0.0 % | 0 mm | ok |
+| Lengthwise, on the side | 20 mm | 5.2 % | 50 mm | kinks |
+| Lengthwise, on the side | 5 mm | 1.3 % | 50 mm | kinks |
+| Spiral, 40 mm per turn (the ribbon first proposed) | 60 mm | 7.5 % | 8 mm | kinks |
+| Spiral, 20 mm per turn | 20 mm | 1.3 % | 6 mm | kinks |
+| Spiral, 10 mm per turn | 10 mm | 0.3 % | 5 mm | ok |
+| Spiral, 5 mm per turn | 10 mm | 0.2 % | 5 mm | ok |
+
+**What survives: a tightly wound spiral of narrow ribbon**, about 10 mm wide. Each turn is then nearly a ring; rings tilt and telescope over each other, and no piece of film has to bend edgewise.
+
+**The catch: narrow ribbon limits strength.** Load passes between neighbouring turns over at most one ribbon width, however many layers are stacked. With 10 mm of overlap:
+
+| Clamping assumed | Skin load it can pass | Needed, own weight only | Needed, with 50 g at the tip |
+|---|---|---|---|
+| John's test, low to high (lower bound) | 19 to 32 N/m | 17 N/m | 55 N/m |
+| Ideal theory, 1 kV on 25 µm film | 68 N/m | 17 N/m | 55 N/m |
+
+So on the clamping already observed, a spiral that bends cleanly holds about its own weight and not the 50 g. It reaches the goal only if real clamping is two to three times the observed lower bound, which is possible but unmeasured. A wider tube helps (80 mm across needs about 21 N/m with the same mass).
+
+The assembly problem from the scores below also stands: winding a ribbon under tension scored outside the budget.
+
+---
+
+## Original comparison
+
 Three ways to arrange the film, each with an assembly script in `assembly/` and scored by `tools/assembly_score.py`. Nothing here has been built. Step times are Claude's guesses until a real step is timed.
 
 All three use two pieces of film, A (high voltage) and B (ground), metal side facing outward on both, wrapped on a soft core that keeps the tube round. All need only two electrical connections, however many layers.

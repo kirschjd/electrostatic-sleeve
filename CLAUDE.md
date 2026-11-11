@@ -33,6 +33,8 @@ It grew from idea threads into prototype tests into a project, with no single pl
 
 - **One phase at a time.** Work only on the current phase in `docs/PLAN.md`. John opens the next phase.
 - **Calculate before building.** No part is made until a calculation or script says it should work, and the prediction is written down first.
+- **Check the bent pose.** Every layout is checked bent through 45 degrees, not only straight: what must each piece of film do to get there? Film bends across its face but cannot bend edgewise or stretch. Run `tools/bend_check.py`.
+- **Ask what John has already tried.** He has tested many layouts by hand. Before proposing one, check `docs/DECISIONS.md` and ask.
 - **Assembly is designed, not assumed.** Every design comes with an assembly script (`docs/PLAN.md`, phase 2) that is scored before anything is cut or printed. Film assembly difficulty is what pushed the project off film once already.
 - **Every physical test has a budget.** Before John touches anything, write: the question, the predicted result, the cost (printer hours, John hours, dollars), and what result would kill the path. Small coupons before full parts.
 - **John's time is the scarce resource.** He does all physical work alone. Batch physical requests. Prefer a change in software to a change at the bench.

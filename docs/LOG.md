@@ -14,3 +14,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 11.** John recalled the film clamping test: about 6 x 18 in of overlap, could not be pulled apart by hand, roughly 30 to 50 lbf without slipping.
 - **Nov 11.** Phase 1 hold calculation run (`tools/hold_model.py`). Clamping strength is not the limit for the goal tube; the compression side and assembly are. See `HOLD_CALCULATION.md`.
 - **Nov 11.** Phase 2 opened. Three film layouts written as assembly scripts and scored (`LAYOUTS.md`). John's materials recorded (`MATERIALS.md`): 1 m roll of one-side metallized film, 1 kV supply.
+- **Nov 11.** John reviewed the three layouts. He had already tried the jelly roll (kinks completely, almost no flex) and lengthwise strips (side strips kink when the tube bends). Bent-pose check added (`tools/bend_check.py`); it agrees. Only a tight spiral of narrow ribbon passes, and it is short on strength on the observed clamping.
