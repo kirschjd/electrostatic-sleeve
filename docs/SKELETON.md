@@ -30,6 +30,8 @@ John rejected both diamond holes and spiral bands (decision 21) and suggested us
 
 Where the plain tube's 290 N comes from: stiffness = modulus x pi x radius cubed x wall thickness, with a guessed modulus of 26 MPa, 40 mm radius, 0.8 mm wall, then the tip force that would turn the tip 45° if it bent as a smooth beam. It scales directly with wall thickness and modulus. A 0.45 mm wall in softer TPU (10 MPa) would be about 60 N. Either way the tube folds first, at a few degrees, under roughly 5 N.
 
+What the 5 % gyroid looks like, drawn from the test slice (page: https://claude.ai/artifact/5j4AaTr6RupGbqomgHtcw8): each layer is a few wavy lines 0.45 mm wide and about 10 mm apart; stacked, they form thin curved walls with cells about 20 mm across. At the outside, material reaches the surface only along curving ribs 10 to 20 mm apart, so the film would span open gaps of that size. A denser fill closes the gaps but is stiffer and slower (8 %: about 6.5 mm between lines, 7.4 h).
+
 Proposed first step (not agreed): a short infill-only sample, 80 mm across and 60 mm tall, 5 % gyroid. About 2 hours, about 20 g. It shows print quality, how film wraps on the surface, and how stiff it feels.
 
 ---
