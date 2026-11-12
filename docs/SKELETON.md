@@ -18,7 +18,19 @@ Diamond-hole figures use honeycomb theory for a 0.8 mm wall; spiral figures use 
 
 On the spiral land and groove, a 10 mm ribbon following the land passes the bend check (0.4 % edge strain at 18 to 20 mm per turn). The first course of film would lie fully on the land; the second course would bridge the grooves, resting on the first.
 
-Not chosen yet; waiting on John.
+John rejected both diamond holes and spiral bands (decision 21) and suggested using the inside of the tube.
+
+## Options that use the inside (Nov 12)
+
+| Option | What it is | Bending | Printing | Unknowns |
+|---|---|---|---|---|
+| **Infill-only core** (John's idea) | A TPU cylinder printed as sparse gyroid infill with no outer wall, like an open foam | Cannot fold, being solid all through. Estimated 3 to 9 N at the tip for 45° at 5 % density: stiff | Test-sliced, it works: 2 to 3 jumps per layer. Full size at 5 %: 4.9 h, 50 g. At 8 %: 7.4 h, 77 g | Real stiffness (the estimate is rough); how the film sits on a foam-like surface |
+| **Spine and ribs** | A TPU rod down the centre with thin discs along it; the film stretches over the disc rims | The rod alone sets the stiffness: about 10 mm across gives about 0.8 N at the tip. The discs only tilt | Discs are flat overhangs when printed upright, and separate islands when printed on its side. No clean way found yet | Printability |
+| Lengthwise bars (a prism) | Three or more bars along the length | Bars on the outside of the bend must stretch 21 % and those on the inside shorten 21 %, so they buckle. Fails the 45° rule unless the bars sit near the centre | Easy | |
+
+Where the plain tube's 290 N comes from: stiffness = modulus x pi x radius cubed x wall thickness, with a guessed modulus of 26 MPa, 40 mm radius, 0.8 mm wall, then the tip force that would turn the tip 45° if it bent as a smooth beam. It scales directly with wall thickness and modulus. A 0.45 mm wall in softer TPU (10 MPa) would be about 60 N. Either way the tube folds first, at a few degrees, under roughly 5 N.
+
+Proposed first step (not agreed): a short infill-only sample, 80 mm across and 60 mm tall, 5 % gyroid. About 2 hours, about 20 g. It shows print quality, how film wraps on the surface, and how stiff it feels.
 
 ---
 
