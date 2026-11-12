@@ -18,3 +18,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 11.** John has never tried a spiral wrap. He points out it needs internal support or the film collapses, and suggests a flexible TPU tube, possibly with holes.
 - **Nov 11.** John: in the earlier clamping tests he saw arcs when both sheets were metal side down. He proposes A metal inward and B metal outward, more courses for strength, and stripping the metal from ribbon edges. He will run a proper clamping strength test.
 - **Nov 11.** John: the 30 to 50 lb clamping test was one-film. He does not recall whether the arcing died down. Arrangement names fixed: one-film and two-film (CLAUDE.md).
+- **Nov 12.** John's clamping test on a 4 x 4 in pad: one-film about 5 N, two-film about 1 N or less, both approximate and peel-limited (about 0.5 and 0.1 kPa). Arcing in one-film died down after some time.

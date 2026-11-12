@@ -37,7 +37,29 @@ Each phase ends in something that stands on its own. John opens each phase.
 | Cost | About 20 minutes of John's time. No print, no purchase if a hose is on hand. |
 | Kills the path if | The film kinks or creases across the ribbon even at 10 mm width, or the wrap cannot be made to stay in place by any simple means. |
 
-## Next physical step: clamping strength test (John will run it)
+## Clamping test result (John, Nov 12) and proposed follow-up
+
+Result on a 4 x 4 in pad, approximate: **one-film about 5 N, two-film about 1 N or less.** The pad tended to peel instead of sliding, so these are peel-limited and are lower bounds on shear. Arcing in one-film died down after some time.
+
+| | One-film | Two-film |
+|---|---|---|
+| Force over the pad | ~5 N | ~1 N or less |
+| Per area | ~0.5 kPa | ~0.1 kPa or less |
+| Claude's prediction | 2 to 7 kPa | a quarter of one-film |
+
+The ratio matches the prediction; the size is about four times under it, and about four to seven times under the earlier 6 x 18 in test (at least 1.9 to 3.2 kPa). Peeling is the likely reason *(inferred)*: the earlier test was a large sheet pulled in its own plane.
+
+Proposed follow-up, not yet agreed:
+
+| | |
+|---|---|
+| Question | What does one-film hold in pure sliding, with peeling prevented? |
+| How | Lower sheet taped flat to a table. A ruler or stiff strip taped across the full width of the upper sheet's pulled end. Pull along the table with the force meter, low and level. Same 4 x 4 in pad, or a narrower one if it will not slip. No print needed. |
+| Prediction (Claude) | Several times the peel figure: 15 to 30 N on the 4 x 4 in pad. |
+| Cost | About 15 minutes of John's time. |
+| What it decides | Still near 5 N: clamping is about 0.5 kPa and the 50 mm spiral cannot reach the goal at 1 kV with this film. 20 N or more: the earlier numbers stand, and the sleeve needs something to stop its turns peeling. |
+
+## Earlier test card: clamping strength test (run Nov 12)
 
 | | |
 |---|---|

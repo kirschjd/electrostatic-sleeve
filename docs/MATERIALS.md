@@ -8,3 +8,4 @@ Only what John has stated. Anything not listed is a purchase. (The cross-project
 | High-voltage supply | Transformer kit, 5 V in, 1 kV out | Part number, current limit |
 | Filament | Conductive TPU, insulating TPU, PLA, PETG *(from the print history)* | Amounts |
 | Printer | Bambu P2S, via `~/Projects/3d-printing` | |
+| Force meter | John has one (used Nov 12) | Range and resolution |
