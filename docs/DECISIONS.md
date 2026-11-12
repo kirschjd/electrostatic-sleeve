@@ -23,3 +23,4 @@ Authoritative. Newest at the bottom. All dated 2026.
 | 17 | Nov 12 | Test size is about 80 mm across. | John: acceptable, for testing at least. A wider tube roughly triples what each film layer adds. |
 | 18 | Nov 12 | One set of test specs (`TESTS.md`), run on the bare skeleton and on the full wrap, off and on. | John: droop, load, flexibility and failure tests, the same for both. |
 | 19 | Nov 12 | The skeleton is designed, printed and measured before the film wrap. First shape: single-wall TPU bellows (`SKELETON.md`). | John opened skeleton design. Claude's choice of shape: it lands in the stiffness window and prints as one continuous wall. |
+| 20 | Nov 12 | The skeleton's first job is to give the film a surface to wrap around. The bellows is rejected. | John: film cannot wrap around a bellows. Claude had left "how the film sits on it" for later; it comes first. Decision 19's choice of shape is withdrawn. |

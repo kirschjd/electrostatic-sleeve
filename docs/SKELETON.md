@@ -1,8 +1,30 @@
 # Skeleton design (phase 3, Nov 12 2026)
 
-Calculation: `tools/skeleton_model.py`. Model: `models/skeleton_bellows.scad`. Nothing printed yet.
+## Status: bellows rejected, shape open
 
-![Bellows skeleton](img/skeleton_bellows.png)
+John rejected the bellows the same day: the skeleton's first job is to give the film a surface to wrap around (decision 20). The bellows material below is kept as the record.
+
+**The trade that any skeleton faces.** A solid TPU wall is about 300 times too stiff to bend and folds at about 2 degrees. To bend 45 degrees the wall has to be mostly holes or mostly folds, and both take surface away from the film:
+
+| Shape | Surface for the film | Tip force to bend 45° | Printing |
+|---|---|---|---|
+| Solid tube, 0.8 mm wall | 100 % | 290 N, folds at 2° | Easy |
+| Diamond holes, 50 % solid | 50 % | 9 N | About 33 to 50 separate small dots per layer |
+| Diamond holes, 30 % solid | 30 % | 2 N | Same, struts 1.1 to 1.6 mm wide |
+| Diamond holes, 20 % solid | 20 % | 0.6 N | Same, struts 0.7 to 1.1 mm wide |
+| Spiral land and groove (like a vacuum hose), 10 mm land, 10 mm groove | 50 %, as one continuous spiral band | 2 N | One continuous wall, no stops |
+
+Diamond-hole figures use honeycomb theory for a 0.8 mm wall; spiral figures use the bellows formula. Both are good to a factor of 2 to 3.
+
+On the spiral land and groove, a 10 mm ribbon following the land passes the bend check (0.4 % edge strain at 18 to 20 mm per turn). The first course of film would lie fully on the land; the second course would bridge the grooves, resting on the first.
+
+Not chosen yet; waiting on John.
+
+---
+
+Calculation: `tools/skeleton_model.py`. Nothing printed.
+
+Render: `archive/docs/img/skeleton_bellows.png`. Model: `archive/models/skeleton/skeleton_bellows.scad`.
 
 ## How stiff should it be?
 

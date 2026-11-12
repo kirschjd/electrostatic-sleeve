@@ -21,3 +21,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 12.** John's clamping test on a 4 x 4 in pad: one-film about 5 N, two-film about 1 N or less, both approximate and peel-limited (about 0.5 and 0.1 kPa). Arcing in one-film died down after some time.
 - **Nov 12.** John expects the weak clamping figure to hold; the earlier sheet was nearer 9 x 30 in. He prefers changing the voltage source to changing the film, wants a functional, buildable, robust arrangement over exact specs, and points out the TPU skeleton carries load in its own right.
 - **Nov 12.** John opened skeleton design, accepted 80 mm for testing, and replaced "limp when off" with: holds together when off, flexibility engineered. Test specs written (`TESTS.md`). Skeleton sized on paper; single-wall TPU bellows chosen and modelled (`SKELETON.md`). Not printed.
+- **Nov 12.** John rejected the bellows: the skeleton must give the film a surface to wrap around.
