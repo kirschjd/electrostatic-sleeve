@@ -4,7 +4,9 @@ Every known problem, rated. **Killer** = ends the path if true. **Overcomable** 
 
 | Risk | Rating | Evidence | Resolved by |
 |---|---|---|---|
-| Film clamping is too weak to hold the goal tube | Unknown, now the main risk | Two measurements disagree: at least 1.9 to 3.2 kPa (6 x 18 in sheet, never slipped) and about 0.5 kPa (4 x 4 in pad, peeled). At 0.5 kPa the spiral needs about 7 interfaces to hold its own weight and about 23 for 50 g | A sliding test with peeling prevented; the film's thickness |
+| Film clamping is too weak to matter next to the skeleton | Unknown, the main risk | Working figure 0.5 kPa (decision 12). On a 50 mm tube at 1 kV each clamped interface adds about 3 g at the tip | More voltage and a wider tube (PLAN.md table); a measured skeleton to compare against |
+| More voltage breaks down the film or does not raise clamping as expected | Unknown | Clamping should rise with voltage squared; film thickness unknown, so its voltage limit is unknown | Film thickness; a test at higher voltage before designing around it |
+| The skeleton springs back and fights the clutch in a bent pose | Unknown | A skeleton stiff enough to carry itself pushes back when bent *(Claude's reasoning, unmeasured)* | Measure the printed skeleton |
 | Film layers peel apart instead of sliding | Unknown | The 4 x 4 in pad peeled under the force meter (John, Nov 12). Turn edges on the outside of a bent sleeve could lift the same way | The sliding test; a keeper over the turns |
 | The compression side of the bent sleeve wrinkles or buckles | Unknown | Film cannot be pushed. Not covered by the phase 1 calculation | Phase 2: each layout must say what carries compression |
 | Film assembly is too slow or fiddly for one person | Unknown, the main risk | Involute guide pair (Sep 15): assembly too hard. John: precise cutting was hardest, then aligning and placing; structures fell apart before voltage could be applied | Phases 2 and 3 |

@@ -25,7 +25,7 @@ Each phase ends in something that stands on its own. John opens each phase.
 | 4 | Flat clutch coupon | John | A small flat clutch made by the chosen process. Holds? Arcs? | Clamping too weak for the phase 1 number |
 | 5 | Full sleeve | John | The goal test | |
 
-**Current phase: 2, opened by John Nov 11. Two of three layouts rejected; a narrow spiral survives the bend check but is short on strength (`LAYOUTS.md`). No layout chosen yet.**
+**Current phase: 2, opened by John Nov 11. See "Where things stand (Nov 12)" below. No layout chosen yet.**
 
 ## Proposed next physical step: spiral hand test (not yet agreed)
 
@@ -36,6 +36,21 @@ Each phase ends in something that stands on its own. John opens each phase.
 | Prediction (Claude) | Bends without kinking. Turns spread on the outside and bunch on the inside. Likely trouble: turns loosen or do not return when straightened. |
 | Cost | About 20 minutes of John's time. No print, no purchase if a hose is on hand. |
 | Kills the path if | The film kinks or creases across the ribbon even at 10 mm width, or the wrap cannot be made to stay in place by any simple means. |
+
+## Where things stand (Nov 12)
+
+Clamping is taken as 0.5 kPa, one-film, at 1 kV (decision 12). The skeleton counts as structure (decision 13). What the film adds, per clamped interface between courses of spiral ribbon, expressed as extra load carried at the tip of a 150 mm tube:
+
+| Tube | Ribbon that passes the bend check | 1 kV | 2 kV | 3 kV |
+|---|---|---|---|---|
+| 50 mm across | 10 mm | 3 g | 13 g | 29 g |
+| 80 mm across | 13 mm | 11 g | 43 g | 97 g |
+
+Higher voltages assume clamping rises with voltage squared and that the film survives; neither is tested, and the film's thickness is unknown. At 50 mm and 1 kV the film adds almost nothing next to a skeleton that carries its own weight.
+
+**Proposed next step (not yet agreed): design and print the TPU skeleton alone, and measure it.** Droop under its own weight, force to bend it 45 degrees, and the angle at which it folds. It is needed by any design, it is one material, and its numbers set what the film has to add.
+
+**Open question on the goal.** "Limp when off" no longer fits a skeleton that holds its own shape. A skeleton that springs back also pushes against the clutch in a bent pose. Proposed rewording, for John to confirm: off, the sleeve droops but does not collapse and can be bent 45 degrees by hand without folding; on, it resists being moved from wherever it is, measured as tip load carried with the clutch on compared with off.
 
 ## Clamping test result (John, Nov 12) and proposed follow-up
 

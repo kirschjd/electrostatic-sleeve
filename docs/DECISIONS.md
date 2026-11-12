@@ -15,3 +15,7 @@ Authoritative. Newest at the bottom. All dated 2026.
 | 9 | Nov 11 | Every layout is checked bent through 45 degrees as well as straight, asking what each piece of film must do to get there (`tools/bend_check.py`). | John's rule. Film bends across its face but not edgewise; layouts that look fine straight fail when bent. Claude's first three layouts were only checked straight. |
 | 10 | Nov 11 | Jelly roll rejected. | John had tested it: it kinks completely, with almost no flex. |
 | 11 | Nov 11 | Lengthwise strips (two combs) rejected. | John had tried it: strips on the side of the bend are forced to kink. The calculation agrees: 5 % edge strain for a 20 mm strip, or 50 mm of sideways wander. |
+| 12 | Nov 12 | Working clamping strength: about 0.5 kPa, one-film, at 1 kV. Designs must work at that number. | John expects the weak result to hold. The earlier sheet was nearer 9 x 30 in than 6 x 18, which puts that test at 0.8 to 1.3 kPa or more, close to the new figure. |
+| 13 | Nov 12 | The TPU skeleton is a structural part of the sleeve and is counted in every calculation. Film adds to what the skeleton already does. | John: the skeleton is needed to build the thing at all and will hold its own shape, with some droop. Claude's calculations had made the film carry everything. |
+| 14 | Nov 12 | If more clamping is needed, change the voltage source before changing the film. | John has a large roll of film to use up. |
+| 15 | Nov 12 | The aim is an arrangement that is functional, buildable and robust, not one tuned to exact specifications. | John. |
