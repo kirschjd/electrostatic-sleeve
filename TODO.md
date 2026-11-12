@@ -2,7 +2,7 @@
 
 Tags: `[claude]` Claude alone · `[remote]` needs John, phone is enough · `[home]` John at the Mac Mini or the bench.
 
-- [ ] [home] Print the infill-only core sample (2.0 h, 20 g TPU, hand-fed) and report on it. Needs John's go-ahead, TPU choice and a clear plate. blocks: skeleton choice
+- [ ] [home] Print the infill-only core samples, 100 mm tall at 50, 65 and 80 mm across (1.5 h, 2.2 h, 3.3 h; TPU hand-fed), and report on each. Needs John's go-ahead, TPU choice and a clear plate. blocks: skeleton choice
 - [ ] [remote] Say what blades are on hand (utility-knife blades assumed) and how wide the first ribbon should be (10 mm drawn). blocks: printing the slitter
 - [ ] [home] Print and try the film slitter once the blade is confirmed (rigid filament; not sliced yet).
 - [ ] [claude] Design the root clamp and test backdrop once the sample shows how firm the core is. blocks: running the tests

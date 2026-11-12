@@ -24,3 +24,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 12.** John rejected the bellows: the skeleton must give the film a surface to wrap around.
 - **Nov 12.** John rejected diamond holes (printer jumps) and spiral bands (surface texture), noted that tensioned film behaves like fabric over a few supports, and suggested using infill inside the tube. An infill-only TPU cylinder test-sliced successfully (not printed).
 - **Nov 12.** John judged the gyroid core promising enough to test, and asked for a film cutting jig and a wrapping method. Core sample sliced (2.0 h, 20 g). Slitter jig modelled and wrap notes written (`WRAP.md`). Nothing printed.
+- **Nov 12.** John chose 100 mm tall samples and asked to compare diameters. Cores sliced at 50, 65 and 80 mm (1.5 h, 2.2 h, 3.3 h). Not printed.
