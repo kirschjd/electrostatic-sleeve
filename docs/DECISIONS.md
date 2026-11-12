@@ -19,3 +19,7 @@ Authoritative. Newest at the bottom. All dated 2026.
 | 13 | Nov 12 | The TPU skeleton is a structural part of the sleeve and is counted in every calculation. Film adds to what the skeleton already does. | John: the skeleton is needed to build the thing at all and will hold its own shape, with some droop. Claude's calculations had made the film carry everything. |
 | 14 | Nov 12 | If more clamping is needed, change the voltage source before changing the film. | John has a large roll of film to use up. |
 | 15 | Nov 12 | The aim is an arrangement that is functional, buildable and robust, not one tuned to exact specifications. | John. |
+| 16 | Nov 12 | Goal reworded (PLAN.md). "Limp when off" is dropped: off, the sleeve must hold together and carry itself. Flexibility is a quantity to engineer, traded against robustness. | John: limp is inexact; a product that survives matters more than maximum flexibility. |
+| 17 | Nov 12 | Test size is about 80 mm across. | John: acceptable, for testing at least. A wider tube roughly triples what each film layer adds. |
+| 18 | Nov 12 | One set of test specs (`TESTS.md`), run on the bare skeleton and on the full wrap, off and on. | John: droop, load, flexibility and failure tests, the same for both. |
+| 19 | Nov 12 | The skeleton is designed, printed and measured before the film wrap. First shape: single-wall TPU bellows (`SKELETON.md`). | John opened skeleton design. Claude's choice of shape: it lands in the stiffness window and prints as one continuous wall. |

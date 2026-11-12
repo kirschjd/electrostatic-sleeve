@@ -1,41 +1,30 @@
 # Plan
 
-## Goal test
+## Goal
 
-A tube about **150 mm long and 50 mm across** that:
+A sleeve that holds a static position, built from a TPU skeleton wrapped in film (reworded Nov 12, decision 16):
 
-1. is limp when off (bends under its own weight or a light push),
-2. when switched on, **holds a bent pose** against its own weight plus a small tip load,
-3. can be assembled by John alone from a written assembly script.
+1. **Off:** it holds together and carries itself. It droops but does not collapse or shed film, and can be bent by hand without folding.
+2. **On:** it resists being moved from wherever it is. Measured as load carried with the clutch on against off.
+3. **Buildable:** John can assemble it alone from a written assembly script, and it survives handling.
 
-Tip load: draft **50 g** *(Claude's placeholder; phase 1 will show what is realistic, then John sets it)*.
+Flexibility is engineered, not fixed: as much as possible while staying robust, and less if survival needs it. Size for testing: about 80 mm across, 150 mm long. The tests and draft targets are in `TESTS.md`.
 
-The project is done when this test passes. It can also stop at the end of any phase.
+The project is done when the full sleeve passes those tests. It can also stop at the end of any phase.
 
 ## Phases
 
-Each phase ends in something that stands on its own. John opens each phase.
+Each phase ends in something that stands on its own. John opens each phase. Revised Nov 12.
 
-| # | Phase | Who | Ends with | Stop if |
+| # | Phase | Who | Ends with | Status |
 |---|---|---|---|---|
-| 0 | Restructure | Claude | This repo layout, agreed | Done Nov 11 2026 |
-| 1 | Hold calculation | Claude | A script: sleeve geometry + clamping strength in, load held out. A verdict on the goal test | Done Nov 11 2026: not killed. See `HOLD_CALCULATION.md` |
-| 2 | Assembly on paper | Claude, John reviews | Two or three film layouts, each with an assembly script and a score. One chosen | No layout scores inside the budget |
-| 3 | One-step dry run | John, ~15 min | The chosen layout's repeated step done and timed, in paper then film, on a printed jig | The real step takes far longer than scored and no jig change fixes it |
-| 4 | Flat clutch coupon | John | A small flat clutch made by the chosen process. Holds? Arcs? | Clamping too weak for the phase 1 number |
-| 5 | Full sleeve | John | The goal test | |
-
-**Current phase: 2, opened by John Nov 11. See "Where things stand (Nov 12)" below. No layout chosen yet.**
-
-## Proposed next physical step: spiral hand test (not yet agreed)
-
-| | |
-|---|---|
-| Question | Does a tight spiral of narrow film, wrapped on a flexible round support, bend 45 degrees without kinking, and do the turns stay put and return? |
-| How | Scissor-cut ribbon about 10 mm wide, wrapped by hand around any flexible hose or tube about 50 mm across, each turn half-covering the last, ends taped. No power. |
-| Prediction (Claude) | Bends without kinking. Turns spread on the outside and bunch on the inside. Likely trouble: turns loosen or do not return when straightened. |
-| Cost | About 20 minutes of John's time. No print, no purchase if a hose is on hand. |
-| Kills the path if | The film kinks or creases across the ribbon even at 10 mm width, or the wrap cannot be made to stay in place by any simple means. |
+| 0 | Restructure | Claude | This repo layout | Done Nov 11 |
+| 1 | Hold calculation | Claude | `HOLD_CALCULATION.md` | Done Nov 11; later overtaken by the 0.5 kPa figure and the skeleton |
+| 2 | Film layout on paper | Claude, John | `LAYOUTS.md`: a spiral of narrow ribbon, one-film, several courses; needs a skeleton and more voltage to matter | Closed Nov 12 |
+| 3 | Skeleton | Claude designs, John prints and tests | A printed TPU skeleton with tests 1 to 7 recorded | **Current.** Design in `SKELETON.md`, awaiting John's go-ahead to print |
+| 4 | Wrap | Claude designs the method, John wraps | A wrapped sleeve, tests run with the clutch off | Not opened |
+| 5 | Power | John | Tests run with the clutch on, at 1 kV and then higher | Not opened |
+| 6 | Full goal test | John | All of `TESTS.md` passed | Not opened |
 
 ## Where things stand (Nov 12)
 
@@ -48,9 +37,7 @@ Clamping is taken as 0.5 kPa, one-film, at 1 kV (decision 12). The skeleton coun
 
 Higher voltages assume clamping rises with voltage squared and that the film survives; neither is tested, and the film's thickness is unknown. At 50 mm and 1 kV the film adds almost nothing next to a skeleton that carries its own weight.
 
-**Proposed next step (not yet agreed): design and print the TPU skeleton alone, and measure it.** Droop under its own weight, force to bend it 45 degrees, and the angle at which it folds. It is needed by any design, it is one material, and its numbers set what the film has to add.
-
-**Open question on the goal.** "Limp when off" no longer fits a skeleton that holds its own shape. A skeleton that springs back also pushes against the clutch in a bent pose. Proposed rewording, for John to confirm: off, the sleeve droops but does not collapse and can be bent 45 degrees by hand without folding; on, it resists being moved from wherever it is, measured as tip load carried with the clutch on compared with off.
+John agreed on Nov 12 to design the skeleton first and to 80 mm for testing. See `SKELETON.md` and `TESTS.md`.
 
 ## Clamping test result (John, Nov 12) and proposed follow-up
 

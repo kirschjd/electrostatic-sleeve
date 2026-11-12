@@ -11,7 +11,7 @@ These files are the single source of truth. A decision made in a chat is not rea
 
 ## The project in one paragraph
 
-John wants a **sleeve that can hold a static position**: a tube that is limp when switched off and, when switched on, holds a bent pose against its own weight plus a small tip load. It stiffens by electrostatic clamping between layers of metallized film. That is the whole project. The exact goal test is in `docs/PLAN.md`.
+John wants a **sleeve that can hold a static position**: a TPU skeleton wrapped in metallized film. Switched off, it holds together, carries itself and can be bent by hand. Switched on, electrostatic clamping between the film layers makes it resist being moved. That is the whole project. The goal is in `docs/PLAN.md` and the tests in `docs/TESTS.md`.
 
 ## Boundary
 
@@ -78,7 +78,7 @@ python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with Jo
 ```
 CLAUDE.md
 TODO.md
-docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, HOLD_CALCULATION, LAYOUTS, MATERIALS
+docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, TESTS, SKELETON, LAYOUTS, HOLD_CALCULATION, MATERIALS
 assembly/  one assembly script per candidate layout (scored by tools/assembly_score.py)
 models/    SCAD for current work only
 tools/     calculation and checking scripts
