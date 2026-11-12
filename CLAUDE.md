@@ -78,7 +78,8 @@ python3 $W/scripts/print.py print "$PWD/build/sliced/NAME.3mf"    # only with Jo
 ```
 CLAUDE.md
 TODO.md
-docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, TESTS, SKELETON, LAYOUTS, HOLD_CALCULATION, MATERIALS
+docs/      PLAN, DECISIONS, RISKS, LOG, PARKED, TESTS, SKELETON, WRAP, LAYOUTS, HOLD_CALCULATION, MATERIALS
+profiles/  slicer process settings specific to this project
 assembly/  one assembly script per candidate layout (scored by tools/assembly_score.py)
 models/    SCAD for current work only
 tools/     calculation and checking scripts

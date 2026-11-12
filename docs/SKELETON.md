@@ -32,7 +32,18 @@ Where the plain tube's 290 N comes from: stiffness = modulus x pi x radius cubed
 
 What the 5 % gyroid looks like, drawn from the test slice (page: https://claude.ai/artifact/5j4AaTr6RupGbqomgHtcw8): each layer is a few wavy lines 0.45 mm wide and about 10 mm apart; stacked, they form thin curved walls with cells about 20 mm across. At the outside, material reaches the surface only along curving ribs 10 to 20 mm apart, so the film would span open gaps of that size. A denser fill closes the gaps but is stiffer and slower (8 %: about 6.5 mm between lines, 7.4 h).
 
-Proposed first step (not agreed): a short infill-only sample, 80 mm across and 60 mm tall, 5 % gyroid. About 2 hours, about 20 g. It shows print quality, how film wraps on the surface, and how stiff it feels.
+## Sample print card: infill-only core (John agreed to test it, Nov 12)
+
+Model `models/core_sample.scad`, process `profiles/infill_only_5.json` (no walls, no top or bottom, 5 % gyroid). Sliced: `build/sliced/core_sample.3mf`.
+
+| | |
+|---|---|
+| Question | Does an infill-only TPU core print cleanly, and is its surface workable for wrapping film under tension? |
+| Prediction (Claude) | Prints as clean thin walls with some stringing inside. Squashes easily between fingers and springs back. Film spans the gaps but dents inward between ribs when pulled tight. |
+| Cost | 2.0 hours of printing, 20 g of TPU, one filament. John: hand-feed TPU, start, remove. |
+| What to look at | Walls complete or broken; how it feels to squeeze and bend; wrap a few turns of film by hand and see how it sits. A photo and two lines is enough. |
+| Kills this option if | Walls are broken or fused into a mess, it collapses under light wrap tension, or the film will not sit on it. |
+| Before printing | John's go-ahead, which TPU, plate clear. |
 
 ---
 
