@@ -29,3 +29,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 13.** After John cleared the filament prompt, the 80 mm core sample started printing (21:53). Result pending.
 - **Nov 14.** 80 mm gyroid core sample: printed cleanly with minor stringing and is sponge-like, but it is far too stiff and bends by crumpling at one point. Rejected. John points back to the involute arc geometry, whose arcs turn a full 360 degrees, as the skeleton.
 - **Nov 14.** John proposed a composite skeleton: involute arcs outside, gyroid sponge ring, hollow centre, flat base. Modelled and sliced with per-part settings (4.5 h, 36 g). Not printed.
+- **Nov 14.** John raised that the involute bent smoothly partly because its arcs could shift, and asked how to predict tube behaviour without many manual tests. Calibrated model written (`tools/tube_model.py`); it needs two measurements on the solid sponge sample.

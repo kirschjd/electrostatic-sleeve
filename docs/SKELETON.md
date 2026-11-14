@@ -53,6 +53,14 @@ Why these starting values: the 80 mm solid sponge was far too stiff, so the ring
 | Kills this layout if | It still crumples at one point, or the arcs tear off the sponge in handling. |
 | Sliced file | `build/sliced/skeleton_composite.3mf` |
 
+### Open concern: the arcs' freedom to shift (John, Nov 14)
+
+The earlier involute sheath bent smoothly partly because its arcs could shift as it turned. For stretch and compression to cancel, each arc has to slide along its own spiral: about 3 mm each way at the goal bend *(Claude's estimate for 80 mm across)*. Rooting the arcs in the sponge takes some of that freedom away. A sparse sponge touches each root only every so often, which leaves some give, but how much is unknown. If the arcs cannot shift, they have to stretch on the outside of the bend and buckle on the inside, and the bending is then governed by the sponge ring alone.
+
+### Predicting instead of printing
+
+`tools/tube_model.py` treats the sponge as a uniform soft material with two measured properties (stiffness from a squash test, collapse strain from the angle where a sample starts to crumple) and predicts tip force and crumple angle for any ring size, density and length. It needs two measurements on the solid 80 mm sample to calibrate, and each new print checks it. It does not model the arcs or the film. A full computer simulation of the arcs, sponge and buckling is possible but would take days to set up and could not be trusted until checked against prints, so it is not planned yet.
+
 ## Earlier status: bellows rejected, shape open
 
 John rejected the bellows the same day: the skeleton's first job is to give the film a surface to wrap around (decision 20). The bellows material below is kept as the record.
