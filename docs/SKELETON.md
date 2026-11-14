@@ -1,6 +1,31 @@
 # Skeleton design (phase 3, Nov 12 2026)
 
-## Status: bellows rejected, shape open
+## Status (Nov 14): gyroid core rejected, involute arcs next
+
+**Result of the 80 mm gyroid core sample** (photos: `img/core_d80_printed.jpg`, `img/core_d80_bent.jpg`):
+
+| | Claude predicted | John found |
+|---|---|---|
+| Print | Clean thin walls, some stringing inside | Printed successfully, minor stringing |
+| Squeeze | Squashes easily, springs back | Sponge-like: collapses and bounces back |
+| Bend | 30° with a light push, cannot fold | **Far too stiff, and it crumples at one point instead of curving** |
+
+Two of three predictions held; the one that mattered was wrong. The inside of the bend gives way one row of cells at a time, so the collapse gathers in a single band *(Claude's reading of the photos)*. The estimate that a foam "cannot fold" was wrong.
+
+**Next direction (decision 23): the involute arc geometry** from the archived printed sheath (`archive/models/printed-sheath/`), used as an insulating single-material skeleton with the film wrapped outside it. What carries over and what changes:
+
+| | Earlier printed sheath | As a skeleton |
+|---|---|---|
+| Job of the arcs | Electrodes: had to clamp to each other | Shape and support only; the film does the clamping |
+| Material | Conductive plus insulating TPU, swapped by hand | One insulating TPU, no swaps |
+| Gaps between arcs | Critical; any string was a short | Not electrical any more; strings are cosmetic |
+| Rings, lugs, wiring ramps | Needed | Not needed |
+| Known problems | A quarter of the arcs failed to print; tall arcs need support ties every 10 mm | Still open: thin separate arcs mean many printer jumps per layer |
+| Size as last printed | 61 mm across, 42 mm bore, 100 mm long, 20 to 24 arcs | To be chosen |
+
+Not designed yet. First question: can an existing involute print stand in as the skeleton for a hand wrap test, before anything new is printed?
+
+## Earlier status: bellows rejected, shape open
 
 John rejected the bellows the same day: the skeleton's first job is to give the film a surface to wrap around (decision 20). The bellows material below is kept as the record.
 
