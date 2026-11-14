@@ -29,7 +29,7 @@ done = []
 for name, keys in SETTINGS.items():
     marker = f'<metadata key="name" value="{name}"/>'
     if marker not in cfg:
-        sys.exit(f"part {name} not found in {src}")
+        continue   # a probe print may leave a part out
     extra = "".join(f'\n      <metadata key="{k}" value="{v}"/>' for k, v in keys.items())
     cfg = cfg.replace(marker, marker + extra)
     done.append(name)

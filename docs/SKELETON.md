@@ -59,7 +59,24 @@ The earlier involute sheath bent smoothly partly because its arcs could shift as
 
 ### Predicting instead of printing
 
-`tools/tube_model.py` treats the sponge as a uniform soft material with two measured properties (stiffness from a squash test, collapse strain from the angle where a sample starts to crumple) and predicts tip force and crumple angle for any ring size, density and length. It needs two measurements on the solid 80 mm sample to calibrate, and each new print checks it. It does not model the arcs or the film. A full computer simulation of the arcs, sponge and buckling is possible but would take days to set up and could not be trusted until checked against prints, so it is not planned yet.
+`tools/tube_model.py`, calibrated on John's test of the solid 80 mm sample (Nov 14): standing on end it carried about 7 to 8 lb before collapsing, and in bending it went straight to an accordion crumple with no smooth range first.
+
+Claude's reading: the sponge is stiff until its thin walls buckle, then a whole row of cells gives way at a roughly constant collapse stress (6 to 7 kPa at 5 %). A collapsed row is weaker than its neighbours, so bending gathers in one row at a time. That is a property of this kind of sponge, not mainly of the sample's proportions *(inferred)*.
+
+| Case | Push at the free end to crumple | Hinge per collapsed row | Film interfaces at 1 kV to match it |
+|---|---|---|---|
+| Solid 80 mm sample (printed) | 3.1 to 3.6 N | 9° | 19 to 22 |
+| Composite as sliced: ring 31 to 37, 4 % | 0.8 to 0.9 N | 12° | 5 to 6 |
+| Thin dense ring 34 to 37, 8 % | 1.8 to 2.1 N | 6° | 11 to 13 |
+| Thin dense ring 34 to 37, 12 % | 4.1 to 4.7 N | 4° | 25 to 29 |
+
+**Prediction for the composite as sliced: it still crumples, in two or three coarse hinges of about 12° each, with almost no smooth bending first.** Finer cells give smaller hinges but need a denser, stiffer sponge. The model assumes collapse stress goes with density squared and cell size with 1/density, and ignores the arcs, the film, and a thin ring flattening like a kinked hose. It has one calibration point and no confirmation yet.
+
+Check that needs no tools: the model says the solid sample should crumple under a sideways push of about 3/4 lb at its top with the base held. If it takes much more or less, the model is off.
+
+Cheap probe (sliced, not printed): the sponge ring alone with its base, no arcs, `build/sliced/sponge_ring_probe.3mf`, 1.4 hours and 12 g. It answers the crumple question for a third of the composite's print time.
+
+A full computer simulation of the arcs, sponge and buckling is possible but would take days to set up and could not be trusted until checked against prints, so it is not planned yet.
 
 ## Earlier status: bellows rejected, shape open
 
