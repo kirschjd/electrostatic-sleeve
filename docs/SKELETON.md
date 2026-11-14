@@ -25,6 +25,34 @@ Two of three predictions held; the one that mattered was wrong. The inside of th
 
 Not designed yet. First question: can an existing involute print stand in as the skeleton for a hand wrap test, before anything new is printed?
 
+## Composite skeleton (John's design, decision 24)
+
+Model `models/skeleton_composite.scad`. Per-part slicer settings are written by `tools/build_composite_3mf.py` (base solid; sponge ring as wall-less gyroid; arcs as two walls). Page with drawings: https://claude.ai/artifact/DV8JaPx7J5g2ucnGS56eeS. Images: `img/composite_section.png`, `img/composite_iso.png`.
+
+First sample, 80 mm across and 100 mm tall:
+
+| Knob | This sample | Turn it to |
+|---|---|---|
+| Number of arcs | 16, tips 15.7 mm apart at the rim | Give the film more support |
+| Sponge ring width | 6 mm (radius 31 to 37) | Add stiffness |
+| Sponge density | 4 % gyroid | Add stiffness |
+| Hollow centre | 62 mm across | Reduce stiffness |
+| Arc wall | 0.84 mm (two lines) | Stiffen the arcs |
+| Arc geometry | Involute, base circle 12 mm, one full turn per 100 mm, 37° overhang; rooted 2 mm into the sponge, 3 mm proud of it | |
+
+Why these starting values: the 80 mm solid sponge was far too stiff, so the ring is thin and sparse. On paper it is roughly 4 times softer in bending than that sample *(rough estimate)*. The arcs are kept short because only their tips touch the film, short arcs are less floppy, and arc material is most of the print time: a first version with 24 long arcs came to 10.5 hours and 102 g.
+
+### Print card (needs John's go-ahead)
+
+| | |
+|---|---|
+| Question | Does the arcs-on-sponge skeleton print cleanly, bend as a smooth curve, and hold film on its arc tips? |
+| Prediction (Claude) | Prints, with strings between arcs (16 arcs means about 26 stops per layer). Much softer than the solid sponge. Bending is the open question: the sponge ring may still crumple at one point, though less sharply. Some arcs may be only loosely attached, because a sparse sponge touches each arc root only every so often. |
+| Cost | 4.5 hours, 36 g of TPU, one filament, no swaps. |
+| What to look at | Arcs complete and attached; how it bends (curve or crumple); stiffness against the last sample; a few turns of film over the tips. |
+| Kills this layout if | It still crumples at one point, or the arcs tear off the sponge in handling. |
+| Sliced file | `build/sliced/skeleton_composite.3mf` |
+
 ## Earlier status: bellows rejected, shape open
 
 John rejected the bellows the same day: the skeleton's first job is to give the film a surface to wrap around (decision 20). The bellows material below is kept as the record.

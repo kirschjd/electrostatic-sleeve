@@ -21,7 +21,7 @@ Each phase ends in something that stands on its own. John opens each phase. Revi
 | 0 | Restructure | Claude | This repo layout | Done Nov 11 |
 | 1 | Hold calculation | Claude | `HOLD_CALCULATION.md` | Done Nov 11; later overtaken by the 0.5 kPa figure and the skeleton |
 | 2 | Film layout on paper | Claude, John | `LAYOUTS.md`: a spiral of narrow ribbon, one-film, several courses; needs a skeleton and more voltage to matter | Closed Nov 12 |
-| 3 | Skeleton | Claude designs, John prints and tests | A printed TPU skeleton with tests 1 to 7 recorded | **Current.** Bellows, diamond holes and spiral bands rejected. Infill-only core sample sliced and waiting for John's go-ahead to print (`SKELETON.md`) |
+| 3 | Skeleton | Claude designs, John prints and tests | A printed TPU skeleton with tests 1 to 7 recorded | **Current.** Bellows, diamond holes, spiral bands and the solid gyroid core rejected. John's composite skeleton (arcs on a sponge ring) is sliced and waiting for his go-ahead to print (`SKELETON.md`) |
 | 4 | Wrap | Claude designs the method, John wraps | A wrapped sleeve, tests run with the clutch off | Not opened. First notes and a slitter jig model in `WRAP.md`, at John's request |
 | 5 | Power | John | Tests run with the clutch on, at 1 kV and then higher | Not opened |
 | 6 | Full goal test | John | All of `TESTS.md` passed | Not opened |
