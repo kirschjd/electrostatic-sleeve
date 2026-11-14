@@ -31,3 +31,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 14.** John proposed a composite skeleton: involute arcs outside, gyroid sponge ring, hollow centre, flat base. Modelled and sliced with per-part settings (4.5 h, 36 g). Not printed.
 - **Nov 14.** John raised that the involute bent smoothly partly because its arcs could shift, and asked how to predict tube behaviour without many manual tests. Calibrated model written (`tools/tube_model.py`); it needs two measurements on the solid sponge sample.
 - **Nov 14.** John's test of the solid sponge sample: carries about 7 to 8 lb on end before collapsing; in bending it accordions immediately with no smooth range. Model recalibrated: it predicts the composite as sliced will still crumple in coarse hinges. Sponge-ring-only probe sliced (1.4 h, 12 g).
+- **Nov 14.** John chose to print the full composite sample despite the model's crumple prediction. Started 16:09. Result pending.
