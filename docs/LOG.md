@@ -26,3 +26,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 12.** John judged the gyroid core promising enough to test, and asked for a film cutting jig and a wrapping method. Core sample sliced (2.0 h, 20 g). Slitter jig modelled and wrap notes written (`WRAP.md`). Nothing printed.
 - **Nov 12.** John chose 100 mm tall samples and asked to compare diameters. Cores sliced at 50, 65 and 80 mm (1.5 h, 2.2 h, 3.3 h). Not printed.
 - **Nov 13.** John approved printing the 80 mm core sample in insulating TPU from the external spool. The file uploaded but the printer did not start the job: it stayed idle showing error 07FF_8007, an external-spool notice dating from Nov 10. Waiting for John to check the printer screen.
+- **Nov 13.** After John cleared the filament prompt, the 80 mm core sample started printing (21:53). Result pending.
