@@ -27,3 +27,23 @@ Same test on every existing print, so the simulator can be run the same way:
 Prints to test, if they still exist: the old involute sheath (any of the ladder prints), the solid 80 mm sponge, the composite skeleton. About 5 minutes each.
 
 Send the numbers as a short list, for example: `composite: 10 mm 2.1 N, 20 mm 3.0 N, folded at 25 mm`.
+
+## Plan (agreed with John, Nov 17)
+
+The skeleton is a step toward the sleeve, not the goal. Until the simulator has a real film layer, the skeleton's outer surface is checked for things that would make a film fail.
+
+| Check | What it stands for | Status |
+|---|---|---|
+| Bending moment at the goal bend | Stiffness | Done |
+| Evenness along the length | Crumpling, a failed film surface | Done |
+| Moment falls while the bend grows | Buckling | To add |
+| Peak strain in the TPU | Durability | To add |
+| Top cap free to twist | Real twist coupling of handed designs | To add |
+| Squash along the length, and a sideways pinch | Compressibility (braid and double should differ a lot) | To add |
+| Largest gap between neighbouring arc tips, bent | Film sagging or losing support on the outside of the bend | To add |
+| Surface shortening on the inside of the bend | Film forced to wrinkle | To add |
+| Out-of-round of the cross-section | Film losing contact | To add |
+| Tips dipping below their neighbours | Unsupported film | To add |
+| Twist of the top when bent | Spiral film wound tighter or looser | To add |
+| Film as a membrane resting on the tips, with contact | The real sleeve | Later, once the skeleton settles |
+
