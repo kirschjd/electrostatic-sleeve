@@ -52,7 +52,8 @@ class Model:
         tree = cKDTree(self.X)
         P = np.array(sorted(tree.query_pairs(tol)), int).reshape(-1, 2)
         wall = self._wall_of_node()
-        P = P[wall[P[:, 0]] != wall[P[:, 1]]]
+        dist = np.linalg.norm(self.X[P[:, 1]] - self.X[P[:, 0]], axis=1)
+        P = P[(wall[P[:, 0]] != wall[P[:, 1]]) | (dist < 1e-6)]     # other walls, or a closing seam
         self.pairs = P
         self.rest = np.linalg.norm(self.X[P[:, 1]] - self.X[P[:, 0]], axis=1)
         return len(P)

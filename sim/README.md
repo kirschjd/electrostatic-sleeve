@@ -11,3 +11,17 @@ Material: Bambu TPU 95A (HF) data sheet, Young's modulus 9.2 to 9.8 MPa in the l
 Not modelled yet: walls touching each other (self-contact), the film, and the difference between in-plane and across-layer stiffness.
 
 Status (Nov 17 2026): core checks pass (gradients, stretching, cantilever bending). Not yet calibrated against any print, so its results are not trusted for design decisions.
+
+## Calibration measurements (John, at home)
+
+Same test on every existing print, so the simulator can be run the same way:
+
+1. Stand the print upright on a table. Hold the base down firmly with one hand or a strip of tape.
+2. Stand a ruler upright beside it.
+3. Hook or press the force meter on the top edge, pulling or pushing level (sideways).
+4. Read the force when the top has moved **10 mm** sideways, then **20 mm**, then **40 mm** (or until it folds).
+5. Take one photo from the side at the largest displacement.
+
+Prints to test, if they still exist: the old involute sheath (any of the ladder prints), the solid 80 mm sponge, the composite skeleton. About 5 minutes each.
+
+Send the numbers as a short list, for example: `composite: 10 mm 2.1 N, 20 mm 3.0 N, folded at 25 mm`.

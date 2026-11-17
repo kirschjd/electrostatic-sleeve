@@ -38,13 +38,26 @@ def braid():
     return A + B
 
 
-DESIGNS = {'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
+def plain_tube():
+    """A plain 80 mm tube, 0.84 mm wall. Known to fold like a straw at a few degrees:
+    the check that the simulator can show a crumple at all."""
+    nth, nz = 126, 51
+    th = np.linspace(0, 2 * np.pi, nth + 1)
+    z = np.linspace(0, L, nz)
+    P = np.empty((nz, nth + 1, 3))
+    P[:, :, 0] = 40 * np.cos(th)[None, :]
+    P[:, :, 1] = 40 * np.sin(th)[None, :]
+    P[:, :, 2] = z[:, None]
+    return [(P, 0.84, 'tube')]
+
+
+DESIGNS = {'plain_tube': plain_tube, 'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
 
 
 def run(name):
     walls = DESIGNS[name]()
     m = Model(walls, MAT)
-    nt = m.fuse(tol=0.9)
+    nt = m.fuse(tol=0.9)          # also closes the plain tube's seam, where the first and last columns meet
     print(f"{name}: {len(walls)} walls, {len(m.X)} nodes, {len(m.mesh.T)} triangles, {nt} fused node pairs")
     t0 = time.time()
     res = m.bend_test(ANGLES, clamp_h=CLAMP)
