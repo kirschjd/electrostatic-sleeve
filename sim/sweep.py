@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """One-variable-at-a-time sweep around the two lean test designs.
 
-Each variant changes one setting from its baseline (lean braid or lean double), is bent to the
-goal curvature, and is summarised in sim/results/sweep.md and sweep.csv:
-  moment at the goal bend, the equivalent sideways push at the tip, how evenly it bends,
-  and a rough print-time estimate (scaled from the sliced lean braid by wall volume).
+Each variant changes one setting from its baseline (lean braid or lean double). It is bent to the
+goal curvature with its top free to twist, then squashed 10 % along its length. Summarised in
+sim/results/sweep/sweep.md and sweep.csv: stiffness, evenness, softening, twist, the film-surface
+checks (tip gaps, tip-line stretch, out-of-round, tip dip), peak TPU strain, squash force and width
+change, overhang, and a rough print-time estimate (scaled from the sliced lean braid by wall volume).
 
 Usage: python3 sim/sweep.py [--jobs 4]
 """
@@ -70,19 +71,36 @@ def wall_volume(p):
                      arc(p['aB'] * s, (p['rB'][0] * s, p['rB'][1] * s))) * p['t'] * p['L']
 
 
+SQUASH_MM = [2.5, 5.0, 7.5, 10.0]           # shortening for the squash test (10 % of 100 mm)
+
+
 def run_one(name, p):
     t0 = time.time()
     m = Model(walls(p), MAT)
     m.fuse(tol=0.9)
     goal = GOAL_DEG_PER_100 * p['L'] / 100
-    angles = [goal * k / 6 for k in range(1, 7)]
-    log = open(os.path.join(RES, name.replace(' ', '_').replace(':', '').replace('(', '').replace(')', '') + '.log'), 'w')
-    res = m.bend_test(angles, clamp_h=2.1, log=lambda s: (log.write(s + '\n'), log.flush()))
-    last = res[-1]
-    return dict(name=name, moment_Nmm=abs(last['moment']), tip_push_N=abs(last['moment']) / p['L'],
-                localisation=max(r['localisation'] for r in res), converged=all(r['converged'] for r in res),
+    stem = name.replace(' ', '_').replace(':', '').replace('(', '').replace(')', '')
+    log = open(os.path.join(RES, stem + '.log'), 'w')
+    say = lambda s: (log.write(s + '\n'), log.flush())
+    bend = m.load_test('bend', [goal * k / 6 for k in range(1, 7)], clamp_h=2.1, free_twist=True, log=say)
+    sq = m.load_test('squash', [d * p['L'] / 100 for d in SQUASH_MM], clamp_h=2.1, free_twist=True, log=say)
+    np.save(os.path.join(RES, stem + '_bent.npy'), bend[-1]['x'])
+    g = bend[-1]
+    mom = [abs(r['load']) for r in bend]
+    sqf = [r['load'] for r in sq]
+    return dict(name=name,
+                moment_Nmm=mom[-1], tip_push_N=mom[-1] / p['L'],
+                softens=any(b < a * 0.98 for a, b in zip(mom, mom[1:])),
+                localisation=max(r['localisation'] for r in bend),
+                twist_deg=g['twist_deg'],
+                strain_max=max(r['strain_max'] for r in bend + sq), strain_min=min(r['strain_min'] for r in bend + sq),
+                gap_max=g['gap_max'], gap_min=g['gap_min'], line_max=g['line_max'], line_min=g['line_min'],
+                out_of_round=g['out_of_round'], tip_dip_mm=g['tip_dip_mm'],
+                squash_N=sqf[-1], squash_buckles=any(b < a * 0.98 for a, b in zip(sqf, sqf[1:])),
+                squash_radius_ratio=sq[-1]['radius_ratio'], squash_twist_deg=sq[-1]['twist_deg'],
+                converged=all(r['converged'] for r in bend + sq),
                 overhang_deg=overhang(p), volume=wall_volume(p), nodes=len(m.X), minutes=(time.time() - t0) / 60,
-                curve=[(r['angle'], abs(r['moment'])) for r in res])
+                bend_curve=[(r['value'], abs(r['load'])) for r in bend], squash_curve=[(r['value'], r['load']) for r in sq])
 
 
 def main():
@@ -103,23 +121,30 @@ def main():
     base_vol = next(r['volume'] for r in out if r['name'] == LEAN_BRAID_KEY)
     order = {n: i for i, (n, _) in enumerate(todo)}
     out.sort(key=lambda r: order[r['name']])
+    cols = [('Variant', lambda r: r['name'] + ('' if r['converged'] else ' (not fully converged)')),
+            ('Push at tip, goal bend (N)', lambda r: f"{r['tip_push_N']:.2f}"),
+            ('Evenness (1 = even)', lambda r: f"{r['localisation']:.2f}"),
+            ('Softens?', lambda r: 'YES' if r['softens'] else 'no'),
+            ('Twist when bent', lambda r: f"{r['twist_deg']:.1f}°"),
+            ('Tip gap, outside of bend', lambda r: f"x{r['gap_max']:.2f}"),
+            ('Tip gap, inside of bend', lambda r: f"x{r['gap_min']:.2f}"),
+            ('Tip line stretch', lambda r: f"{(r['line_min']-1)*100:+.0f} to {(r['line_max']-1)*100:+.0f} %"),
+            ('Out of round', lambda r: f"{r['out_of_round']*100:.1f} %"),
+            ('Tip dip', lambda r: f"{r['tip_dip_mm']:.2f} mm"),
+            ('Peak TPU strain', lambda r: f"{r['strain_max']*100:.1f} %"),
+            ('Squash 10 % (N)', lambda r: f"{r['squash_N']:.2f}" + (' buckles' if r['squash_buckles'] else '')),
+            ('Width change when squashed', lambda r: f"{(r['squash_radius_ratio']-1)*100:+.1f} %"),
+            ('Overhang', lambda r: f"{r['overhang_deg']:.0f}°"),
+            ('Print hours (est.)', lambda r: f"{LEAN_BRAID_HOURS * r['volume'] / base_vol:.1f}")]
     with open(os.path.join(RES, 'sweep.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['variant', 'moment at goal (N*mm)', 'tip push (N)', 'evenness (1 = even)', 'overhang (deg)',
-                    'print hours (est.)', 'converged'])
+        w.writerow([c for c, _ in cols])
         for r in out:
-            if 'error' in r:
-                w.writerow([r['name'], 'ERROR', r['error']]); continue
-            w.writerow([r['name'], f"{r['moment_Nmm']:.0f}", f"{r['tip_push_N']:.2f}", f"{r['localisation']:.2f}",
-                        f"{r['overhang_deg']:.0f}", f"{LEAN_BRAID_HOURS * r['volume'] / base_vol:.1f}", r['converged']])
+            w.writerow([r['name'], 'ERROR', r['error']] if 'error' in r else [fn(r) for _, fn in cols])
     with open(os.path.join(RES, 'sweep.md'), 'w') as f:
-        f.write('| Variant | Moment at goal bend (N·mm) | Sideways push at tip (N) | Evenness (1 = even) | Overhang | Print hours (est.) |\n|---|---|---|---|---|---|\n')
+        f.write('| ' + ' | '.join(c for c, _ in cols) + ' |\n|' + '---|' * len(cols) + '\n')
         for r in out:
-            if 'error' in r:
-                f.write(f"| {r['name']} | error | | | | |\n"); continue
-            flag = '' if r['converged'] else ' (not fully converged)'
-            f.write(f"| {r['name']}{flag} | {r['moment_Nmm']:.0f} | {r['tip_push_N']:.2f} | {r['localisation']:.2f} | "
-                    f"{r['overhang_deg']:.0f}° | {LEAN_BRAID_HOURS * r['volume'] / base_vol:.1f} |\n")
+            f.write(f"| {r['name']} | error: {r['error']} |\n" if 'error' in r else '| ' + ' | '.join(fn(r) for _, fn in cols) + ' |\n')
     print('wrote', os.path.join(RES, 'sweep.md'))
 
 

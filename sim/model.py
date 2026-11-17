@@ -1,16 +1,16 @@
-"""Assembles walls into one model and runs a pure-bending test.
+"""Assembles walls into one model and runs load tests on it.
 
-Boundary conditions for the bending test:
-  base : nodes at the bottom are fixed (the printed base or bottom wheel)
-  top  : nodes at the top move as one rigid cap. The cap is turned by a set angle about
-         the x axis; its position is free, so the tube is loaded by a pure bending moment.
-At each angle the total energy is minimised (L-BFGS). Output per step: angle, bending
-moment, and how evenly the bend is spread along the length.
+The base band is held fixed; the top band moves as one rigid cap.
+  bend   : the cap is turned by set angles about the x axis; its position is free (pure bending).
+  squash : the cap is pushed down by set distances; it may slide sideways.
+With free_twist the cap may also turn about the tube axis, so handed designs can twist.
+At each step the energy is minimised (Newton). Each step also reports what the outer arc
+tips do, as stand-ins for what a film wrapped over them would suffer (see film_checks).
 """
 import numpy as np
 from scipy.optimize import minimize
 
-from shell import Mesh, Material, stretch, bend, ties
+from shell import Mesh, Material, stretch, bend, ties, peak_strain
 
 
 def grid_mesh(P, t):
@@ -33,7 +33,9 @@ class Model:
         """walls: list of (P grid (nu,nv,3), thickness, family label)."""
         self.mat = mat or Material()
         Xs, Ts, ts, fam, off = [], [], [], [], 0
+        self.walls = []                                  # (first node, nu, nv, label) per wall
         for P, t, label in walls:
+            self.walls.append((off, P.shape[0], P.shape[1], label))
             X, T = grid_mesh(P, t)
             Xs.append(X); Ts.append(T + off); ts.append(np.full(len(T), t)); fam += [label] * len(X)
             off += len(X)
@@ -76,8 +78,13 @@ class Model:
         W3, g3 = ties(self.pairs, self.rest, self.tie_k, x)
         return W1 + W2 + W3, g1 + g2 + g3
 
-    def bend_test(self, angles_deg, clamp_h=1e-6, imperfection=0.02, seed=0, log=print, tol=1e-6):
-        """clamp_h: height of the band at each end that is held (base fixed, top rigid cap)."""
+    def bend_test(self, angles_deg, **kw):
+        return self.load_test('bend', angles_deg, **kw)
+
+    def load_test(self, kind, values, clamp_h=1e-6, imperfection=0.02, seed=0, log=print, tol=1e-6,
+                  free_twist=False):
+        """kind 'bend': values are angles in degrees. kind 'squash': values are shortenings in mm."""
+        from newton import Problem, solve
         X = self.X
         z = X[:, 2]
         zb, zt = z.min(), z.max()
@@ -85,44 +92,118 @@ class Model:
         top = np.where(z >= zt - clamp_h)[0]
         free = np.setdiff1d(np.arange(len(X)), np.concatenate([bot, top]))
         c0 = X[top].mean(axis=0)
-        r_top = X[top] - c0
+        r0 = X[top] - c0
         rng = np.random.default_rng(seed)
         x = X.copy()
         x[free] += imperfection * rng.standard_normal((len(free), 3))   # breaks symmetry so buckling can start
-        d = np.zeros(3)
+        ez = np.array([0.0, 0.0, 1.0])
+        ntw = 1 if free_twist else 0
+        nfix = 3 if kind == 'bend' else 2
+
+        def make_cap(val):
+            def cap(p):
+                psi = p[nfix] if free_twist else 0.0
+                Rz = np.array([[np.cos(psi), -np.sin(psi), 0], [np.sin(psi), np.cos(psi), 0], [0, 0, 1]])
+                rz = r0 @ Rz.T
+                J = np.zeros((len(top), 3, nfix + ntw))
+                if kind == 'bend':
+                    th = np.radians(val)
+                    Rx = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
+                    pos = c0 + p[:3] + rz @ Rx.T
+                    J[:, :, :3] = np.eye(3)
+                    if free_twist:
+                        J[:, :, 3] = np.cross(ez, rz) @ Rx.T
+                else:
+                    pos = c0 + np.array([p[0], p[1], -val]) + rz
+                    J[:, 0, 0] = 1; J[:, 1, 1] = 1
+                    if free_twist:
+                        J[:, :, 2] = np.cross(ez, rz)
+                return pos, J
+            return cap
+
+        params = np.zeros(nfix + ntw)
         out = []
         prob = None
-        from newton import Problem, solve
         prev = 0.0
-        for ang in angles_deg:
-            # go from the previous angle to this one, halving the increment if the solver struggles
-            todo = [ang]
+        for val in values:
+            todo = [val]                        # halve the increment if the solver struggles
             while todo:
                 target = todo[0]
-                th = np.radians(target)
-                R = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
-                rt = r_top @ R.T
-                v0 = np.concatenate([x[free].ravel(), d])
+                cap = make_cap(target)
                 if prob is None:
-                    prob = Problem(self, free, top, c0, rt)
-                prob.rt = rt
+                    prob = Problem(self, free, top, cap, nfix + ntw)
+                prob.cap = cap
+                v0 = np.concatenate([x[free].ravel(), params])
                 vx, nit, gres, conv = solve(prob, x, v0, tol=tol)
-                if not conv and target - prev > 0.6:
+                if not conv and abs(target - prev) > (0.6 if kind == 'bend' else 0.2):
                     todo.insert(0, prev + (target - prev) / 2)
                     continue
                 todo.pop(0)
                 prev = target
-                x[free] = vx[:-3].reshape(-1, 3)
-                d = vx[-3:]
-                x[top] = c0 + d + rt
+                params = vx[prob.nf:]
+                x = prob.full(x, vx)
             W, g = self.energy(x)
-            M = float(np.sum(np.cross(rt, g[top])[:, 0]))      # moment about x needed to hold the cap
+            pos = x[top]
+            if kind == 'bend':
+                c = c0 + params[:3]
+                load = float(np.sum(np.cross(pos - c, g[top])[:, 0]))      # moment about x, N*mm
+            else:
+                load = float(-g[top][:, 2].sum())                            # push needed to hold it down, N
+            twist = float(np.degrees(params[nfix])) if free_twist else 0.0
             loc = self.localisation(x, zb + clamp_h, zt - clamp_h)
-            out.append(dict(angle=ang, moment=M, energy=W, localisation=loc, iters=int(nit),
-                            residual=float(gres), converged=bool(conv), x=x.copy()))
-            log(f"  {ang:5.1f} deg  moment {M:8.3f} N*mm  localisation {loc:5.2f}  "
-                f"({nit} iterations, residual {gres:.1e}{'' if conv else ', NOT CONVERGED'})")
+            emax, emin = peak_strain(self.mesh, x)
+            film = self.film_checks(x, zb + clamp_h, zt - clamp_h)
+            rec = dict(kind=kind, value=val, load=load, energy=W, localisation=loc, twist_deg=twist,
+                       strain_max=emax, strain_min=emin, iters=int(nit), residual=float(gres),
+                       converged=bool(conv), x=x.copy(), **film)
+            if kind == 'bend':
+                rec.update(angle=val, moment=load)
+            out.append(rec)
+            log(f"  {kind} {val:5.1f}  load {load:9.3f}  even {loc:4.2f}  twist {twist:5.1f} deg  "
+                f"strain {emax*100:+.1f}/{emin*100:+.1f} %  gap x{film['gap_max']:.2f} squeeze x{film['gap_min']:.2f}  "
+                f"round {film['out_of_round']*100:.1f} %  dip {film['tip_dip_mm']:.2f} mm  "
+                f"({nit} it{'' if conv else ', NOT CONVERGED'})")
         return out
+
+    def outer_family(self):
+        """Label of the wall family that reaches furthest out: the arc tips the film rests on."""
+        best, lab = -1, None
+        for (o, nu, nv, label) in self.walls:
+            r = np.hypot(*self.X[o:o + nu * nv, :2].T).max()
+            if r > best + 1e-6:
+                best, lab = r, label
+        return lab
+
+    def film_checks(self, x, zlo, zhi):
+        """What the outer arc tips do, as stand-ins for a film wrapped over them.
+          gap_max / gap_min : largest / smallest ratio of bent to straight distance between neighbouring tips
+                              at the same height (spreading on the outside, bunching on the inside of the bend)
+          line_max/line_min : same along each tip line (along the length)
+          out_of_round      : (largest - smallest tip radius) / mean, worst cross-section
+          tip_dip_mm        : how far a tip sits inside the average of its two neighbours, worst case
+        """
+        lab = self.outer_family()
+        ws = [w for w in self.walls if w[3] == lab]
+        if len(ws) < 2:
+            return dict(radius_ratio=np.nan, gap_max=np.nan, gap_min=np.nan, line_max=np.nan, line_min=np.nan,
+                        out_of_round=np.nan, tip_dip_mm=np.nan)
+        nu = min(w[1] for w in ws)
+        tips = np.array([[o + i * nv + (nv - 1) for i in range(nu)] for (o, _, nv, _) in ws])   # (arcs, rows)
+        rows = [i for i in range(nu) if zlo < self.X[tips[0, i], 2] < zhi]
+        T0, T1 = self.X[tips][:, rows], x[tips][:, rows]
+        nb0 = np.linalg.norm(T0 - np.roll(T0, -1, axis=0), axis=2)
+        nb1 = np.linalg.norm(T1 - np.roll(T1, -1, axis=0), axis=2)
+        gap = nb1 / nb0
+        ln0 = np.linalg.norm(np.diff(T0, axis=1), axis=2)
+        ln1 = np.linalg.norm(np.diff(T1, axis=1), axis=2)
+        line = ln1 / ln0
+        c = T1.mean(axis=0)
+        r = np.linalg.norm(T1 - c, axis=2)
+        oor = ((r.max(axis=0) - r.min(axis=0)) / r.mean(axis=0)).max()
+        dip = (0.5 * (np.roll(r, 1, axis=0) + np.roll(r, -1, axis=0)) - r).max()
+        r_rest = np.linalg.norm(T0 - T0.mean(axis=0), axis=2).mean()
+        return dict(radius_ratio=float(r.mean() / r_rest), gap_max=float(gap.max()), gap_min=float(gap.min()), line_max=float(line.max()),
+                    line_min=float(line.min()), out_of_round=float(oor), tip_dip_mm=float(max(dip, 0.0)))
 
     def localisation(self, x, zb, zt, nbins=10):
         """Peak-to-mean ratio of bending along the length: 1 = even curve, large = a hinge."""

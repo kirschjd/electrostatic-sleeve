@@ -44,31 +44,36 @@ def colour(A, nodes):
 
 
 class Problem:
-    """Free node coordinates plus the 3 translations of the rigid top cap."""
+    """Free node coordinates plus the free parameters of the rigid top cap.
 
-    def __init__(self, model, free, top, c0, rt):
-        self.m, self.free, self.top, self.c0, self.rt = model, free, top, c0, rt
+    cap(p) -> (positions of the top nodes (ntop,3), Jacobian d positions / d p (ntop,3,ncap)).
+    """
+
+    def __init__(self, model, free, top, cap, ncap):
+        self.m, self.free, self.top, self.cap, self.ncap = model, free, top, cap, ncap
         n = len(model.X)
         self.A = node_graph(n, model.mesh, model.pairs)
         self.col = colour(self.A, free)
         self.ncol = self.col.max() + 1
         self.pos = -np.ones(n, int)
         self.pos[free] = np.arange(len(free))
-        self.nv = 3 * len(free) + 3
+        self.nf = 3 * len(free)
+        self.nv = self.nf + ncap
 
     def full(self, x_base, v):
         x = x_base.copy()
-        x[self.free] = v[:-3].reshape(-1, 3)
-        x[self.top] = self.c0 + v[-3:] + self.rt
+        x[self.free] = v[:self.nf].reshape(-1, 3)
+        x[self.top] = self.cap(v[self.nf:])[0]
         return x
 
     def eg(self, x_base, v):
         x = self.full(x_base, v)
         W, g = self.m.energy(x)
-        return W, np.concatenate([g[self.free].ravel(), g[self.top].sum(axis=0)]), g
+        J = self.cap(v[self.nf:])[1]
+        return W, np.concatenate([g[self.free].ravel(), np.einsum('ij,ijk->k', g[self.top], J)]), g
 
     def hessian(self, x_base, v, h=1e-5):
-        free, A = self.free, self.A
+        free, A, nf = self.free, self.A, self.nf
         I, J, V = [], [], []
         for c in range(self.ncol):
             nodes = free[self.col == c]
@@ -83,24 +88,22 @@ class Problem:
                     nb = nb[self.pos[nb] >= 0]
                     rows = (3 * self.pos[nb][:, None] + np.arange(3)).ravel()
                     I.append(rows); J.append(np.full(len(rows), 3 * self.pos[j] + k)); V.append(dg[nb].ravel())
-        # cap translation columns (dense, so done one at a time)
-        for k in range(3):
-            dv = np.zeros(self.nv); dv[-3 + k] = h
+        # cap columns (dense, so done one at a time)
+        for k in range(self.ncap):
+            dv = np.zeros(self.nv); dv[nf + k] = h
             _, gp, _ = self.eg(x_base, v + dv)
             _, gm, _ = self.eg(x_base, v - dv)
             colk = (gp - gm) / (2 * h)
             nz = np.nonzero(colk)[0]
-            I.append(nz); J.append(np.full(len(nz), self.nv - 3 + k)); V.append(colk[nz])
-            nn = nz[nz < self.nv - 3]                   # mirror into the cap rows (cap block only once)
-            I.append(np.full(len(nn), self.nv - 3 + k)); J.append(nn); V.append(colk[nn])
+            I.append(nz); J.append(np.full(len(nz), nf + k)); V.append(colk[nz])
+            nn = nz[nz < nf]                            # mirror into the cap rows (cap block only once)
+            I.append(np.full(len(nn), nf + k)); J.append(nn); V.append(colk[nn])
         H = sp.coo_matrix((np.concatenate(V), (np.concatenate(I), np.concatenate(J))),
                           shape=(self.nv, self.nv)).tocsr()
-        # cap columns were added in both halves; node columns only once. Symmetrise carefully:
-        Hn = H[:-3, :-3]
+        Hn = H[:nf, :nf]
         Hn = 0.5 * (Hn + Hn.T)
-        Hc = H[:, -3:].tocsc() * 0.5 + H[-3:, :].T.tocsc() * 0.5
-        H = sp.bmat([[Hn, Hc[:-3]], [Hc[:-3].T, Hc[-3:]]]).tocsr()
-        return H
+        Hc = H[:, nf:].tocsc() * 0.5 + H[nf:, :].T.tocsc() * 0.5
+        return sp.bmat([[Hn, Hc[:nf]], [Hc[:nf].T, Hc[nf:]]]).tocsr()
 
 
 try:

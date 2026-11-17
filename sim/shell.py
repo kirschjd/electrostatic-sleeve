@@ -139,3 +139,14 @@ def ties(pairs, rest, k, x):
     np.add.at(g, pairs[:, 1], f)
     np.add.at(g, pairs[:, 0], -f)
     return W, g
+
+
+def peak_strain(mesh, x):
+    """Largest principal Green strain over all triangles (stretch > 0, squash < 0)."""
+    T = mesh.T
+    Ds = np.stack([x[T[:, 1]] - x[T[:, 0]], x[T[:, 2]] - x[T[:, 0]]], axis=2)
+    F = Ds @ mesh.Dm_inv
+    Eg = 0.5 * (np.transpose(F, (0, 2, 1)) @ F - np.eye(2))
+    ev = np.linalg.eigvalsh(Eg)
+    return float(ev.max()), float(ev.min())
+

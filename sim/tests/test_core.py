@@ -51,7 +51,11 @@ z = m.X[:, 2]
 bot = np.where(z <= 4.1)[0]; top = np.where(z >= 15.9)[0]
 free = np.setdiff1d(np.arange(len(m.X)), np.concatenate([bot, top]))
 c0 = m.X[top].mean(0)
-pr = Problem(m, free, top, c0, m.X[top] - c0)
+r0 = m.X[top] - c0
+def cap(p):
+    J = np.zeros((len(top), 3, 3)); J[:, :, :] = np.eye(3)
+    return c0 + p[:3] + r0, J
+pr = Problem(m, free, top, cap, 3)
 xb = m.X.copy(); xb[free] += 0.2 * rng.standard_normal((len(free), 3))
 v = np.concatenate([xb[free].ravel(), [0.1, -0.2, 0.05]])
 Hc = pr.hessian(xb, v).toarray()
@@ -64,6 +68,20 @@ err = np.abs(Hc - Hd).max() / np.abs(Hd).max()
 good = err < 1e-4
 ok &= good
 print(f"stiffness matrix: relative error {err:.1e}  {'PASS' if good else 'FAIL'}")
+
+# 1c. a twisting, bending cap: the cap forces the solver uses match the energy
+import geometry
+m2 = Model(geometry.involute_family(4, a=6, r_in=9, r_out=14, length=20, dz=4, dv=2.5), mat)
+m2.fuse(0.9)
+res = m2.load_test('bend', [8], clamp_h=4.1, free_twist=True, log=lambda s: None)
+r = res[-1]
+good = r['converged']
+ok &= good
+print(f"bend with free twist: converged {r['converged']}, twist {r['twist_deg']:.2f} deg  {'PASS' if good else 'FAIL'}")
+res = m2.load_test('squash', [0.5, 1.0], clamp_h=4.1, free_twist=True, log=lambda s: None)
+good = res[-1]['converged'] and res[-1]['load'] > res[0]['load'] > 0
+ok &= good
+print(f"squash: force {res[0]['load']:.3f} then {res[-1]['load']:.3f} N (should grow)  {'PASS' if good else 'FAIL'}")
 
 # 2. stretch: 1 % along the length, edges free -> force = E * A * strain (small strain)
 P = strip()
