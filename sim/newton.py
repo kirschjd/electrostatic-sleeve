@@ -30,7 +30,7 @@ def node_graph(n, mesh, pairs):
 
 def colour(A, nodes):
     """Greedy distance-2 colouring of the given nodes in graph A."""
-    sub = A[nodes][:, nodes].astype(np.int8)
+    sub = A[nodes][:, nodes].astype(np.int32)        # int8 can wrap to zero and hide a neighbour
     A2 = (sub @ sub).tocsr()
     col = -np.ones(len(nodes), int)
     for i in np.argsort(-np.diff(A2.indptr)):
@@ -103,30 +103,53 @@ class Problem:
         return H
 
 
-def solve(prob, x_base, v, tol=1e-6, maxit=60, log=None):
+try:
+    from sksparse.cholmod import analyze, CholmodNotPositiveDefiniteError
+    HAVE_CHOLMOD = True
+except Exception:                                   # fall back to SuperLU (slow on fused models)
+    HAVE_CHOLMOD = False
+
+
+def _step(prob, H, g, shift0):
+    """Solve (H + shift I) dv = -g with the smallest shift that makes it positive definite."""
+    scale = np.abs(H.diagonal()).mean()
+    shift = shift0
+    while True:
+        K = (H + (shift * scale) * sp.identity(prob.nv, format='csr')).tocsc()
+        if HAVE_CHOLMOD:
+            try:
+                if getattr(prob, '_sym', None) is None:
+                    prob._sym = analyze(K)
+                F = prob._sym.cholesky(K)
+                return F(-g), shift
+            except CholmodNotPositiveDefiniteError:
+                pass
+            except Exception:
+                prob._sym = None
+        else:
+            try:
+                dv = spsolve(K, -g)
+                if np.all(np.isfinite(dv)) and dv @ g < 0:
+                    return dv, shift
+            except Exception:
+                pass
+        shift = 1e-8 if shift == 0 else shift * 10
+        if shift > 1e3:
+            return -g / scale, shift
+
+
+def solve(prob, x_base, v, tol=1e-6, maxit=150, log=None):
+    """Returns (v, iterations, residual, converged)."""
     W, g, _ = prob.eg(x_base, v)
     shift = 0.0
     for it in range(maxit):
         gn = np.abs(g).max()
         if gn < tol:
-            return v, it, gn
+            return v, it, gn, True
         H = prob.hessian(x_base, v)
-        scale = np.abs(H.diagonal()).mean()
-        shift = max(shift * 0.1, 0.0)
-        while True:
-            K = H + (shift * scale) * sp.identity(prob.nv, format='csr')
-            try:
-                dv = spsolve(K.tocsc(), -g)
-            except Exception:
-                dv = None
-            if dv is not None and np.all(np.isfinite(dv)) and dv @ g < 0:
-                break
-            shift = 1e-6 if shift == 0 else shift * 10
-            if shift > 1e3:
-                dv = -g / scale
-                break
+        dv, shift = _step(prob, H, g, shift * 0.1 if shift > 1e-8 else 0.0)
         a = 1.0
-        while a > 1e-6:
+        while a > 1e-8:
             Wn, gn_vec, _ = prob.eg(x_base, v + a * dv)
             if Wn <= W + 1e-4 * a * (dv @ g):
                 break
@@ -135,4 +158,5 @@ def solve(prob, x_base, v, tol=1e-6, maxit=60, log=None):
         W, g = Wn, gn_vec
         if log:
             log(f"    newton {it}: |g| {np.abs(g).max():.2e} step {a:.2g} shift {shift:.1e}")
-    return v, maxit, np.abs(g).max()
+    gn = np.abs(g).max()
+    return v, maxit, gn, gn < tol

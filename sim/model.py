@@ -76,7 +76,7 @@ class Model:
         W3, g3 = ties(self.pairs, self.rest, self.tie_k, x)
         return W1 + W2 + W3, g1 + g2 + g3
 
-    def bend_test(self, angles_deg, clamp_h=1e-6, imperfection=0.02, seed=0, log=print, solver='newton', tol=1e-6):
+    def bend_test(self, angles_deg, clamp_h=1e-6, imperfection=0.02, seed=0, log=print, tol=1e-6):
         """clamp_h: height of the band at each end that is held (base fixed, top rigid cap)."""
         X = self.X
         z = X[:, 2]
@@ -92,36 +92,36 @@ class Model:
         d = np.zeros(3)
         out = []
         prob = None
+        from newton import Problem, solve
+        prev = 0.0
         for ang in angles_deg:
-            th = np.radians(ang)
-            R = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
-            rt = r_top @ R.T
-
-            v0 = np.concatenate([x[free].ravel(), d])
-            if solver == 'newton':
-                from newton import Problem, solve
+            # go from the previous angle to this one, halving the increment if the solver struggles
+            todo = [ang]
+            while todo:
+                target = todo[0]
+                th = np.radians(target)
+                R = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
+                rt = r_top @ R.T
+                v0 = np.concatenate([x[free].ravel(), d])
                 if prob is None:
                     prob = Problem(self, free, top, c0, rt)
                 prob.rt = rt
-                vx, nit, gres = solve(prob, x, v0, tol=tol)
-            else:
-                def f(v):
-                    xx = x.copy()
-                    xx[free] = v[:-3].reshape(-1, 3)
-                    xx[top] = c0 + v[-3:] + rt
-                    W, g = self.energy(xx)
-                    return W, np.concatenate([g[free].ravel(), g[top].sum(axis=0)])
-                res = minimize(f, v0, jac=True, method='L-BFGS-B',
-                               options={'maxiter': 20000, 'maxcor': 30, 'gtol': tol, 'ftol': 1e-14})
-                vx, nit, gres = res.x, res.nit, np.abs(res.jac).max()
-            x[free] = vx[:-3].reshape(-1, 3)
-            d = vx[-3:]
-            x[top] = c0 + d + rt
+                vx, nit, gres, conv = solve(prob, x, v0, tol=tol)
+                if not conv and target - prev > 0.6:
+                    todo.insert(0, prev + (target - prev) / 2)
+                    continue
+                todo.pop(0)
+                prev = target
+                x[free] = vx[:-3].reshape(-1, 3)
+                d = vx[-3:]
+                x[top] = c0 + d + rt
             W, g = self.energy(x)
             M = float(np.sum(np.cross(rt, g[top])[:, 0]))      # moment about x needed to hold the cap
             loc = self.localisation(x, zb + clamp_h, zt - clamp_h)
-            out.append(dict(angle=ang, moment=M, energy=W, localisation=loc, iters=int(nit), residual=float(gres), x=x.copy()))
-            log(f"  {ang:5.1f} deg  moment {M:8.3f} N*mm  localisation {loc:5.2f}  ({nit} iterations, residual {gres:.1e})")
+            out.append(dict(angle=ang, moment=M, energy=W, localisation=loc, iters=int(nit),
+                            residual=float(gres), converged=bool(conv), x=x.copy()))
+            log(f"  {ang:5.1f} deg  moment {M:8.3f} N*mm  localisation {loc:5.2f}  "
+                f"({nit} iterations, residual {gres:.1e}{'' if conv else ', NOT CONVERGED'})")
         return out
 
     def localisation(self, x, zb, zt, nbins=10):

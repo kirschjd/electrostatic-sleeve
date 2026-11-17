@@ -1,3 +1,0 @@
-double_same_hand: 32 walls, 29376 nodes, 54400 triangles, 2720 fused node pairs
-  rt = r_top @ R.T
-  rt = r_top @ R.T
