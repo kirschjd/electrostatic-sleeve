@@ -51,7 +51,15 @@ def plain_tube():
     return [(P, 0.84, 'tube')]
 
 
-DESIGNS = {'plain_tube': plain_tube, 'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
+def double_150():
+    """John's idea at the goal length: 150 mm, both layers on a 12 mm base circle.
+    The 720 layer then overhangs 45 deg (the limit), the 360 layer 27 deg."""
+    A = involute_family(16, a=12, r_in=27, r_out=40, length=150, turns=1, label='A')
+    B = involute_family(16, a=12, r_in=24, r_out=33, length=150, turns=2, label='B', phase=np.pi / 16)
+    return A + B
+
+
+DESIGNS = {'double_150': double_150, 'plain_tube': plain_tube, 'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
 
 
 def run(name):
