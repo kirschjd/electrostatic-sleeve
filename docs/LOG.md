@@ -36,3 +36,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 17.** Simulator started (`sim/`): thin-wall shell model, core checks pass. Bambu TPU 95A data sheets give a Young's modulus of about 9.5 MPa, a third of the 26 MPa assumed in earlier hand calculations.
 - **Nov 17.** Two-layer test prints modelled and sliced: full versions take 11.7 to 21 h, so lean versions with 12 shorter arcs per layer were made (double 7.0 h, braid 5.7 h). John suggested 3-line arcs for print quality; sliced, they add about 60 % time and are about 3.4 times stiffer.
 - **Nov 17.** Simulator runs finished for the double and braid designs: all bend evenly, none crumples; the plain-tube check case folds as expected. Lean 3-line braid sliced (9.4 h, 79 g). 22-variant sweep started.
+- **Nov 17.** First two-layer print started: lean braid with 3-line walls (9.4 h). It is the first calibration point for the simulator.

@@ -4,6 +4,7 @@ Tags: `[claude]` Claude alone · `[remote]` needs John, phone is enough · `[hom
 
 - [ ] [remote] Say which brand of green TPU it is (Bambu TPU 95A, 95A HF, or other). blocks: material numbers in the simulator
 - [ ] [claude] Simulator: involute geometry, then calibrate against the old involute sheath and the composite. blocks: using the simulator for design
+- [ ] [home] When the lean 3-line braid finishes (about midnight): photo, and the force-meter push test from sim/README.md (10, 20, 40 mm). blocks: calibrating the simulator
 - [ ] [home] Calibration numbers with the force meter, once the approach is agreed: sideways push to bend each existing print (involute sheath, solid sponge, composite) by a set amount. blocks: trusting the simulator
 - [ ] [remote] Say what blades are on hand (utility-knife blades assumed) and how wide the first ribbon should be (10 mm drawn). blocks: printing the slitter
 - [ ] [home] Weigh a measured piece of film (1 m x 0.5 m: about 17 g at 25 µm, about 8 g at 12 µm). blocks: choosing a higher-voltage supply
