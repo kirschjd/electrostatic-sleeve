@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""One-variable-at-a-time sweep around the two lean test designs.
+
+Each variant changes one setting from its baseline (lean braid or lean double), is bent to the
+goal curvature, and is summarised in sim/results/sweep.md and sweep.csv:
+  moment at the goal bend, the equivalent sideways push at the tip, how evenly it bends,
+  and a rough print-time estimate (scaled from the sliced lean braid by wall volume).
+
+Usage: python3 sim/sweep.py [--jobs 4]
+"""
+import csv, json, math, os, sys, time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from geometry import involute_family
+from model import Model
+from shell import Material
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, 'results', 'sweep')
+MAT = Material(E=9.5, nu=0.45)
+GOAL_DEG_PER_100 = 30.0
+LEAN_BRAID_HOURS, LEAN_BRAID_KEY = 5.7, 'braid base'
+
+BRAID = dict(style='braid', n=12, aA=12, rA=(32, 40), aB=12, rB=(28, 35), turnsB=-1, t=0.84, L=100, scale=1.0)
+DOUBLE = dict(BRAID, style='double', aB=8, turnsB=2)
+
+
+def variants():
+    v = [('braid base', {}, BRAID), ('double base', {}, DOUBLE)]
+    for base_name, base in (('braid', BRAID), ('double', DOUBLE)):
+        v += [(f'{base_name}: 8 arcs per layer', dict(n=8), base),
+              (f'{base_name}: 16 arcs per layer', dict(n=16), base),
+              (f'{base_name}: 3-line walls', dict(t=1.26), base),
+              (f'{base_name}: less overlap (B to r33)', dict(rB=(28, 33)), base),
+              (f'{base_name}: more overlap (B to r37)', dict(rB=(28, 37)), base),
+              (f'{base_name}: 60 mm across', dict(scale=0.75), base),
+              (f'{base_name}: 100 mm across', dict(scale=1.25), base),
+              (f'{base_name}: 150 mm long', dict(L=150), base)]
+    v += [('braid: outer base circle 9', dict(aA=9), BRAID),
+          ('braid: outer base circle 15', dict(aA=15), BRAID),
+          ('double: inner layer 1.5 turns', dict(turnsB=1.5), DOUBLE),
+          ('double: inner layer 3 turns (base circle 5.3)', dict(turnsB=3, aB=5.3), DOUBLE)]
+    return [(name, {**base, **chg}) for name, chg, base in v]
+
+
+def walls(p):
+    s = p['scale']
+    rA, rB = (p['rA'][0] * s, p['rA'][1] * s), (p['rB'][0] * s, p['rB'][1] * s)
+    aA, aB = p['aA'] * s, p['aB'] * s
+    A = involute_family(p['n'], a=aA, r_in=rA[0], r_out=rA[1], length=p['L'], turns=1, thickness=p['t'], label='A')
+    if p['style'] == 'braid':
+        B = involute_family(p['n'], a=aB, r_in=rB[0], r_out=rB[1], length=p['L'], turns=1, hand=-1, mirror=True,
+                            thickness=p['t'], label='B', phase=np.pi / p['n'])
+    else:
+        B = involute_family(p['n'], a=aB, r_in=rB[0], r_out=rB[1], length=p['L'], turns=p['turnsB'],
+                            thickness=p['t'], label='B', phase=np.pi / p['n'])
+    return A + B
+
+
+def overhang(p):
+    return max(math.degrees(math.atan(2 * math.pi * p['aA'] * p['scale'] / p['L'])),
+               math.degrees(math.atan(2 * math.pi * p['aB'] * p['scale'] * abs(p['turnsB']) / p['L'])))
+
+
+def wall_volume(p):
+    s = p['scale']
+    arc = lambda a, r: (r[1] ** 2 - r[0] ** 2) / (2 * a)
+    return p['n'] * (arc(p['aA'] * s, (p['rA'][0] * s, p['rA'][1] * s)) +
+                     arc(p['aB'] * s, (p['rB'][0] * s, p['rB'][1] * s))) * p['t'] * p['L']
+
+
+def run_one(name, p):
+    t0 = time.time()
+    m = Model(walls(p), MAT)
+    m.fuse(tol=0.9)
+    goal = GOAL_DEG_PER_100 * p['L'] / 100
+    angles = [goal * k / 6 for k in range(1, 7)]
+    log = open(os.path.join(RES, name.replace(' ', '_').replace(':', '').replace('(', '').replace(')', '') + '.log'), 'w')
+    res = m.bend_test(angles, clamp_h=2.1, log=lambda s: (log.write(s + '\n'), log.flush()))
+    last = res[-1]
+    return dict(name=name, moment_Nmm=abs(last['moment']), tip_push_N=abs(last['moment']) / p['L'],
+                localisation=max(r['localisation'] for r in res), converged=all(r['converged'] for r in res),
+                overhang_deg=overhang(p), volume=wall_volume(p), nodes=len(m.X), minutes=(time.time() - t0) / 60,
+                curve=[(r['angle'], abs(r['moment'])) for r in res])
+
+
+def main():
+    jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 4
+    os.makedirs(RES, exist_ok=True)
+    todo = variants()
+    out = []
+    with ProcessPoolExecutor(max_workers=jobs) as ex:
+        futs = {ex.submit(run_one, n, p): n for n, p in todo}
+        for f in as_completed(futs):
+            try:
+                r = f.result()
+            except Exception as e:
+                r = dict(name=futs[f], error=str(e))
+            out.append(r)
+            print(f"done: {r['name']}" + (f"  {r.get('moment_Nmm', 0):.0f} N*mm" if 'error' not in r else f"  ERROR {r['error']}"), flush=True)
+            json.dump(out, open(os.path.join(RES, 'sweep.json'), 'w'), indent=1)
+    base_vol = next(r['volume'] for r in out if r['name'] == LEAN_BRAID_KEY)
+    order = {n: i for i, (n, _) in enumerate(todo)}
+    out.sort(key=lambda r: order[r['name']])
+    with open(os.path.join(RES, 'sweep.csv'), 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['variant', 'moment at goal (N*mm)', 'tip push (N)', 'evenness (1 = even)', 'overhang (deg)',
+                    'print hours (est.)', 'converged'])
+        for r in out:
+            if 'error' in r:
+                w.writerow([r['name'], 'ERROR', r['error']]); continue
+            w.writerow([r['name'], f"{r['moment_Nmm']:.0f}", f"{r['tip_push_N']:.2f}", f"{r['localisation']:.2f}",
+                        f"{r['overhang_deg']:.0f}", f"{LEAN_BRAID_HOURS * r['volume'] / base_vol:.1f}", r['converged']])
+    with open(os.path.join(RES, 'sweep.md'), 'w') as f:
+        f.write('| Variant | Moment at goal bend (N·mm) | Sideways push at tip (N) | Evenness (1 = even) | Overhang | Print hours (est.) |\n|---|---|---|---|---|---|\n')
+        for r in out:
+            if 'error' in r:
+                f.write(f"| {r['name']} | error | | | | |\n"); continue
+            flag = '' if r['converged'] else ' (not fully converged)'
+            f.write(f"| {r['name']}{flag} | {r['moment_Nmm']:.0f} | {r['tip_push_N']:.2f} | {r['localisation']:.2f} | "
+                    f"{r['overhang_deg']:.0f}° | {LEAN_BRAID_HOURS * r['volume'] / base_vol:.1f} |\n")
+    print('wrote', os.path.join(RES, 'sweep.md'))
+
+
+if __name__ == '__main__':
+    main()
