@@ -83,6 +83,7 @@ profiles/  slicer process settings specific to this project
 assembly/  one assembly script per candidate layout (scored by tools/assembly_score.py)
 models/    SCAD for current work only
 tools/     calculation and checking scripts
+sim/       the simulator (see sim/README.md)
 prints/    .3mf + log line for each job sent to the printer
 build/     git-ignored working output
 archive/   everything from before the restructure (read-only history)

@@ -33,3 +33,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 14.** John's test of the solid sponge sample: carries about 7 to 8 lb on end before collapsing; in bending it accordions immediately with no smooth range. Model recalibrated: it predicts the composite as sliced will still crumple in coarse hinges. Sponge-ring-only probe sliced (1.4 h, 12 g).
 - **Nov 14.** John chose to print the full composite sample despite the model's crumple prediction. Started 16:09. Result pending.
 - **Nov 17.** Composite skeleton result (John): minor arc defects and stringing; far too stiff, cannot bend without collapsing. Sponge support rejected. John proposes a double involute (360 + 720) and asks for a simulator.
+- **Nov 17.** Simulator started (`sim/`): thin-wall shell model, core checks pass. Bambu TPU 95A data sheets give a Young's modulus of about 9.5 MPa, a third of the 26 MPa assumed in earlier hand calculations.
