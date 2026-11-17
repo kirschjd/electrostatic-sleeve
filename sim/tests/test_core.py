@@ -42,6 +42,29 @@ for name, fn in (('stretch', stretch), ('bend', bend)):
     ok &= good
     print(f"gradient {name}: relative error {err:.1e}  {'PASS' if good else 'FAIL'}")
 
+# 1b. the Newton solver's measured stiffness matrix matches a brute-force one
+from newton import Problem
+zz = np.linspace(0, 20, 6); xx = np.linspace(-3, 3, 4)
+P = np.zeros((6, 4, 3)); P[:, :, 0] = xx[None, :]; P[:, :, 2] = zz[:, None]
+m = Model([(P, 0.84, 'a')], mat)
+z = m.X[:, 2]
+bot = np.where(z <= 4.1)[0]; top = np.where(z >= 15.9)[0]
+free = np.setdiff1d(np.arange(len(m.X)), np.concatenate([bot, top]))
+c0 = m.X[top].mean(0)
+pr = Problem(m, free, top, c0, m.X[top] - c0)
+xb = m.X.copy(); xb[free] += 0.2 * rng.standard_normal((len(free), 3))
+v = np.concatenate([xb[free].ravel(), [0.1, -0.2, 0.05]])
+Hc = pr.hessian(xb, v).toarray()
+Hd = np.zeros_like(Hc)
+for i in range(pr.nv):
+    dv = np.zeros(pr.nv); dv[i] = 1e-5
+    Hd[:, i] = (pr.eg(xb, v + dv)[1] - pr.eg(xb, v - dv)[1]) / 2e-5
+Hd = 0.5 * (Hd + Hd.T)
+err = np.abs(Hc - Hd).max() / np.abs(Hd).max()
+good = err < 1e-4
+ok &= good
+print(f"stiffness matrix: relative error {err:.1e}  {'PASS' if good else 'FAIL'}")
+
 # 2. stretch: 1 % along the length, edges free -> force = E * A * strain (small strain)
 P = strip()
 m = Model([(P, 0.84, 'a')], mat)

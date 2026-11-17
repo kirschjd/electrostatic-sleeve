@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Bend each candidate skeleton through the same angles and compare.
+
+Usage: python3 sim/run_designs.py [name ...]     (no names = all)
+Writes sim/results/<name>.json with moment and localisation at each angle.
+"""
+import json, os, sys, time
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from geometry import involute_family, overhang_deg
+from model import Model
+from shell import Material
+
+MAT = Material(E=9.5, nu=0.45)
+L = 100.0
+ANGLES = [5, 10, 15, 20, 25, 30]          # 30 degrees over 100 mm = the goal curvature
+CLAMP = 2.1                               # one row of nodes held at each end (stands in for the base and cap)
+
+
+def old_sheath():
+    """The printed involute sheath (ladder v5 envelope): 24 arcs, r 21 to 30.5, one turn per 100 mm."""
+    return involute_family(24, a=12, r_in=21, r_out=30.5, length=L, turns=1)
+
+
+def double_same_hand():
+    """John's idea: a 360 layer and a 720 layer, same hand, partly overlapping radially.
+    The 720 layer uses an 8 mm base circle to stay printable (45 deg overhang)."""
+    A = involute_family(16, a=12, r_in=27, r_out=40, length=L, turns=1, label='A')
+    B = involute_family(16, a=8, r_in=24, r_out=33, length=L, turns=2, label='B', phase=np.pi / 16)
+    return A + B
+
+
+def braid():
+    """Two 360 layers of opposite hand (mirrored arcs), partly overlapping radially."""
+    A = involute_family(16, a=12, r_in=27, r_out=40, length=L, turns=1, hand=1, label='A')
+    B = involute_family(16, a=12, r_in=24, r_out=33, length=L, turns=1, hand=-1, mirror=True,
+                        label='B', phase=np.pi / 16)
+    return A + B
+
+
+DESIGNS = {'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
+
+
+def run(name):
+    walls = DESIGNS[name]()
+    m = Model(walls, MAT)
+    nt = m.fuse(tol=0.9)
+    print(f"{name}: {len(walls)} walls, {len(m.X)} nodes, {len(m.mesh.T)} triangles, {nt} fused node pairs")
+    t0 = time.time()
+    res = m.bend_test(ANGLES, clamp_h=CLAMP)
+    print(f"  {time.time() - t0:.0f} s")
+    os.makedirs(os.path.join(os.path.dirname(__file__), 'results'), exist_ok=True)
+    out = [{k: v for k, v in r.items() if k != 'x'} for r in res]
+    with open(os.path.join(os.path.dirname(__file__), 'results', name + '.json'), 'w') as f:
+        json.dump(out, f, indent=1)
+    np.save(os.path.join(os.path.dirname(__file__), 'results', name + '_final.npy'), res[-1]['x'])
+    return out
+
+
+if __name__ == '__main__':
+    for n in (sys.argv[1:] or list(DESIGNS)):
+        run(n)
