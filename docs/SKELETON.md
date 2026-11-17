@@ -42,6 +42,21 @@ Claude's first look, treating each layer's arcs as fibres on the tube surface *(
 
 So two fused layers are not locked on paper, as long as the cross-section can flex in and out a little. A third layer would lock it. Print limit: a 720 layer on the same 12 mm base circle overhangs 56 degrees, past the 45 degree limit; it needs a base circle of 8 mm or less, or a longer turn.
 
+### Two-layer test prints (sliced Nov 17, not printed)
+
+Model `models/skeleton_twolayer.scad` (`style` = `double` or `braid`), parts joined by the slicer with `tools/build_parts_3mf.py`. All 80 mm across, 100 mm tall, with a flat base ring and a flat top ring.
+
+| Version | Arcs | Wall | Print time | TPU |
+|---|---|---|---|---|
+| Double, as simulated | 16 + 16, long | 2 lines (0.84 mm) | 11.7 h | 108 g |
+| Braid, as simulated | 16 + 16, long | 2 lines | 12.5 h | 106 g |
+| Double, 3-line | 16 + 16, long | 3 lines (1.26 mm) | 18.2 h | 158 g |
+| Braid, 3-line | 16 + 16, long | 3 lines | 21.3 h | 164 g |
+| **Double, lean** | 12 + 12, shorter (A r 32-40, B r 28-35, B base circle 8 mm) | 2 lines | **7.0 h** | 64 g |
+| **Braid, lean** | 12 + 12, shorter (B base circle 12 mm) | 2 lines | **5.7 h** | 53 g |
+
+Arc length, not tube size, sets print time: an involute arc from radius r1 to r2 is (r2^2 - r1^2) / 2a long, so arcs reaching far out on a small base circle are long. A 3-line wall is about 3.4 times stiffer in bending (stiffness goes with thickness cubed) and adds about 60 % to print time. Section drawings: `img/twolayer_double_lean_section.png`, `img/twolayer_braid_lean_section.png`.
+
 ## Composite skeleton (John's design, decision 24)
 
 Model `models/skeleton_composite.scad`. Per-part slicer settings are written by `tools/build_composite_3mf.py` (base solid; sponge ring as wall-less gyroid; arcs as two walls). Page with drawings: https://claude.ai/artifact/DV8JaPx7J5g2ucnGS56eeS. Images: `img/composite_section.png`, `img/composite_iso.png`.

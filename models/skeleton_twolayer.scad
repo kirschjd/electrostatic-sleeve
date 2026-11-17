@@ -1,0 +1,70 @@
+// Two-layer involute skeleton (Nov 17 2026). No sponge.
+//   layer A : outer arcs, one full turn over `length`
+//   layer B : inner arcs, overlapping A radially so the two layers fuse where they meet
+//     style = "double" : B curls and turns the same way as A, `turns_B` turns (John's 360 + 720)
+//     style = "braid"  : B is mirrored, curling and turning the opposite way, one turn
+//   base    : flat solid ring at the bottom
+//   cap     : flat solid ring at the top (holds the arc tips together for handling and testing)
+// Export parts separately and let the slicer join them:  -D 'part="A"' | "B" | "base" | "cap"
+// Units: mm. Print upright, no supports.
+
+part   = "preview";   // "A" | "B" | "base" | "cap" | "preview" | "section"
+style  = "double";    // "double" | "braid"
+
+/* [Size] */
+length = 100;         // height of the arcs
+hand   = 1;           // +1 / -1: twist direction of layer A
+
+/* [Layer A: outer] */
+n_A    = 16;
+a_A    = 12;          // base circle
+rA_in  = 27;
+rA_out = 40;          // = tube outer radius, what the film rests on
+
+/* [Layer B: inner] */
+n_B     = 16;
+a_B     = 8;          // base circle (smaller keeps a faster-turning layer printable)
+turns_B = 2;          // "double" only; the braid always uses 1
+rB_in   = 24;
+rB_out  = 33;
+
+/* [Walls] */
+wall   = 0.84;        // two 0.42 lines
+base_t = 0.6;
+cap_t  = 0.8;
+
+tB = (style == "braid") ? -1 : turns_B;          // signed turns of layer B relative to A's hand
+ovA = atan(2 * PI * a_A / length);
+ovB = atan(2 * PI * a_B * abs(tB) / length);
+echo(str(style, ": overhang A ", ovA, " deg, B ", ovB, " deg"));
+assert(max(ovA, ovB) <= 45.5, "an arc layer overhangs more than 45 degrees: lengthen or shrink its base circle");
+
+function inv(a, t) = a * [cos(t * 180 / PI) + t * sin(t * 180 / PI), sin(t * 180 / PI) - t * cos(t * 180 / PI)];
+function nrm(t) = [-sin(t * 180 / PI), cos(t * 180 / PI)];
+function t_at(a, r) = sqrt(max(pow(r / a, 2) - 1, 0));
+
+module arc2d(a, r1, r2, w) {
+    t1 = t_at(a, r1); t2 = t_at(a, r2); n = 32;
+    ts = [for (i = [0 : n]) t1 + (t2 - t1) * i / n];
+    polygon(concat([for (t = ts) inv(a, t) + nrm(t) * w / 2], [for (i = [n : -1 : 0]) inv(a, ts[i]) - nrm(ts[i]) * w / 2]));
+}
+module layer2d(n, a, r1, r2, mirrored, phase) {
+    for (i = [0 : n - 1]) rotate(phase + i * 360 / n)
+        if (mirrored) mirror([0, 1, 0]) arc2d(a, r1, r2, wall); else arc2d(a, r1, r2, wall);
+}
+module twisted(turns) {
+    translate([0, 0, base_t]) linear_extrude(length, twist = -hand * 360 * turns, slices = ceil(length * 2), convexity = 10) children();
+}
+module ring2d(ri, ro) { difference() { circle(r = ro, $fn = 160); circle(r = ri, $fn = 160); } }
+
+module A() { twisted(1) layer2d(n_A, a_A, rA_in, rA_out, false, 0); }
+module B() { twisted(tB) layer2d(n_B, a_B, rB_in, rB_out, style == "braid", 180 / n_B); }
+module base() { linear_extrude(base_t) ring2d(rB_in - 0.5, rA_out); }
+module cap()  { translate([0, 0, base_t + length]) linear_extrude(cap_t) ring2d(rB_in - 0.5, rA_out); }
+
+if (part == "A") A();
+else if (part == "B") B();
+else if (part == "base") base();
+else if (part == "cap") cap();
+else if (part == "section") { color("seagreen") layer2d(n_A, a_A, rA_in, rA_out, false, 0); color("darkorange") layer2d(n_B, a_B, rB_in, rB_out, style == "braid", 180 / n_B); }
+else { color("seagreen") A(); color("darkorange") B(); color("gray") { base(); cap(); } }

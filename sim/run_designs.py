@@ -59,7 +59,23 @@ def double_150():
     return A + B
 
 
-DESIGNS = {'double_150': double_150, 'plain_tube': plain_tube, 'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
+def double_lean(t=0.84):
+    """Test-print version of the double involute: 12 arcs per layer, shorter arcs."""
+    A = involute_family(12, a=12, r_in=32, r_out=40, length=L, turns=1, thickness=t, label='A')
+    B = involute_family(12, a=8, r_in=28, r_out=35, length=L, turns=2, thickness=t, label='B', phase=np.pi / 12)
+    return A + B
+
+
+def braid_lean(t=0.84):
+    """Test-print version of the braid: 12 arcs per layer, shorter arcs."""
+    A = involute_family(12, a=12, r_in=32, r_out=40, length=L, turns=1, thickness=t, label='A')
+    B = involute_family(12, a=12, r_in=28, r_out=35, length=L, turns=1, hand=-1, mirror=True, thickness=t,
+                        label='B', phase=np.pi / 12)
+    return A + B
+
+
+DESIGNS = {'double_lean': double_lean, 'braid_lean': braid_lean,
+           'double_lean_3line': lambda: double_lean(1.26), 'braid_lean_3line': lambda: braid_lean(1.26), 'double_150': double_150, 'plain_tube': plain_tube, 'old_sheath': old_sheath, 'double_same_hand': double_same_hand, 'braid': braid}
 
 
 def run(name):
