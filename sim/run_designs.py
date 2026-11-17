@@ -68,7 +68,8 @@ def run(name):
     nt = m.fuse(tol=0.9)          # also closes the plain tube's seam, where the first and last columns meet
     print(f"{name}: {len(walls)} walls, {len(m.X)} nodes, {len(m.mesh.T)} triangles, {nt} fused node pairs")
     t0 = time.time()
-    res = m.bend_test(ANGLES, clamp_h=CLAMP)
+    span = np.ptp(m.X[:, 2])
+    res = m.bend_test([a * span / L for a in ANGLES], clamp_h=CLAMP)   # same curvature at any length
     print(f"  {time.time() - t0:.0f} s")
     os.makedirs(os.path.join(os.path.dirname(__file__), 'results'), exist_ok=True)
     out = [{k: v for k, v in r.items() if k != 'x'} for r in res]
