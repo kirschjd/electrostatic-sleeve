@@ -42,6 +42,23 @@ Claude's first look, treating each layer's arcs as fibres on the tube surface *(
 
 So two fused layers are not locked on paper, as long as the cross-section can flex in and out a little. A third layer would lock it. Print limit: a 720 layer on the same 12 mm base circle overhangs 56 degrees, past the 45 degree limit; it needs a base circle of 8 mm or less, or a longer turn.
 
+### Simulator results, Nov 17 (not yet calibrated against any measurement)
+
+Each design bent to the goal curvature (30° over 100 mm, 45° over 150 mm) with the base held and a rigid top cap. Evenness is the peak-to-mean bend along the length: about 1.1 to 1.5 is even for these shapes; the plain tube, which folds, reached 2.7 and rising.
+
+| Design | Moment at goal bend (N·mm) | Sideways push at top (N) | Evenness |
+|---|---|---|---|
+| Old single-layer sheath (24 arcs) | 5 | 0.05 | 1.46 |
+| Lean double, 2-line | 34 | 0.34 | 1.14 |
+| 100 mm double (16 + 16) | 93 | 0.93 | 1.09 |
+| Lean braid, 2-line | 121 | 1.2 | 1.31 |
+| 150 mm double (16 + 16) | 157 | 1.0 | 1.21 |
+| Lean braid, 3-line | 263 | 2.6 | 1.29 |
+| Full braid (16 + 16) | 308 | 3.1 | 1.39 |
+| Plain tube, 0.84 mm wall (check case) | folds: 284 at 5°, falling to 201 at 20° | | 2.1 rising to 2.7 |
+
+None of the two-layer designs crumples in the simulator. The double is 3 to 4 times softer than the braid of the same size. The simulator does not model walls touching, which matters once arcs press together on the inside of a bend.
+
 ### Two-layer test prints (sliced Nov 17, not printed)
 
 Model `models/skeleton_twolayer.scad` (`style` = `double` or `braid`), parts joined by the slicer with `tools/build_parts_3mf.py`. All 80 mm across, 100 mm tall, with a flat base ring and a flat top ring.
