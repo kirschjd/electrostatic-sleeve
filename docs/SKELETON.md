@@ -25,6 +25,23 @@ Two of three predictions held; the one that mattered was wrong. The inside of th
 
 Not designed yet. First question: can an existing involute print stand in as the skeleton for a hand wrap test, before anything new is printed?
 
+## Status (Nov 17): sponge rejected; double involute and a simulator next
+
+**Composite sample result (John):** printed with minor errors (some arcs flawed, some stringing). Far too stiff: it cannot bend or turn without collapsing. The model's crumple prediction held; its stiffness figure is unchecked. Sponge support rejected (decision 25).
+
+**John's next idea: two involute layers that partly intersect, no sponge.** One layer turns 360 degrees over the length, the other 720, so the arcs of one support the arcs of the other where they cross.
+
+Claude's first look, treating each layer's arcs as fibres on the tube surface *(rough; the arcs are really plates)*:
+
+| Layout | Can it bend with no arc stretching? | What the tube must do instead (80 mm, goal bend) | Arc crossings along each arc |
+|---|---|---|---|
+| One layer (the old involute sheath) | Yes | Shear only | None |
+| Two layers, 360 + 720, same hand (John's idea) | Yes | Circumference changes about 1.7 %, shear about 12 % | Every ~6 mm (16 arcs per layer) |
+| Two layers, 360 each, opposite hands (a braid, like a finger-trap sleeve) | Yes | Circumference changes about 3.3 %, no shear, no twist | Every ~3 mm |
+| Three or more layers | No: locks | | |
+
+So two fused layers are not locked on paper, as long as the cross-section can flex in and out a little. A third layer would lock it. Print limit: a 720 layer on the same 12 mm base circle overhangs 56 degrees, past the 45 degree limit; it needs a base circle of 8 mm or less, or a longer turn.
+
 ## Composite skeleton (John's design, decision 24)
 
 Model `models/skeleton_composite.scad`. Per-part slicer settings are written by `tools/build_composite_3mf.py` (base solid; sponge ring as wall-less gyroid; arcs as two walls). Page with drawings: https://claude.ai/artifact/DV8JaPx7J5g2ucnGS56eeS. Images: `img/composite_section.png`, `img/composite_iso.png`.
