@@ -26,6 +26,16 @@ Same test on every existing print, so the simulator can be run the same way:
 
 Prints to test, if they still exist: the old involute sheath (any of the ladder prints), the solid 80 mm sponge, the composite skeleton. About 5 minutes each.
 
+Converting: with the base held and a push at the top, the tube's top tilts about 0.86 degrees per mm of sideways movement (100 mm tube, smooth bend): 10 mm is about 9 degrees, 35 mm about 30 degrees. A side photo against a ruler is enough; Claude reads the angle from it.
+
+Predicted forces for this test (from the simulated bending stiffness, assuming it stays linear, which the runs showed). A single push at the top bends the tube unevenly, so these are not the same as the pure-bending "push at top" numbers in the sweep table:
+
+| Top moved sideways | Lean 3-line braid | Lean 3-line double |
+|---|---|---|
+| 10 mm | 1.5 N | 0.4 N |
+| 20 mm | 3.0 N | 0.8 N |
+| 40 mm | 6.0 N | 1.6 N |
+
 Send the numbers as a short list, for example: `composite: 10 mm 2.1 N, 20 mm 3.0 N, folded at 25 mm`.
 
 ## Plan (agreed with John, Nov 17)

@@ -42,3 +42,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 17.** Sweep complete (22 variants), page updated. Last rows: the 100 mm-wide double overhangs 51 degrees (needs a smaller inner base circle); the double with a 3-turn inner layer is about twice as stiff as the base double (0.70 N) while staying the most even and roundest of all (2.5 % out of round).
 - **Nov 18.** Lean 3-line braid result (John, first look): much better print integrity with 3 walls; bending seemed much smoother. Force test to come.
 - **Nov 18.** Lean 3-line double printing: the matched pair to the braid, for calibrating the simulator.
+- **Nov 18.** Correction: a 30 degree bend of the 100 mm tube is about 35 mm of sideways movement at the top, not 52 mm, and the sweep's pure-bending push figures are not what a single push at the top reads. Push-test predictions recalculated in sim/README.md.
