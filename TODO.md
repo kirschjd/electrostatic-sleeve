@@ -10,5 +10,5 @@ Tags: `[claude]` Claude alone · `[remote]` needs John, phone is enough · `[hom
 - [ ] [remote] Say what blades are on hand (utility-knife blades assumed) and how wide the first ribbon should be (10 mm drawn). blocks: printing the slitter
 - [ ] [home] Weigh a measured piece of film (1 m x 0.5 m: about 17 g at 25 µm, about 8 g at 12 µm). blocks: choosing a higher-voltage supply
 - [ ] [home] Read or photograph the markings on the high-voltage kit (part number, current rating).
-- [ ] [remote] Review the test flange (models/skeleton_twolayer.scad, flange = true; docs/img/flange_iso.png): printed with the tube, 2 mm TPU disc out to 58 mm radius, 3 M6 screw tabs at 120 degrees, 2 knobs (9 mm, 14 mm tall) with a slot that pinches a ribbon tail and a bare contact wire. Adds roughly 25 g and an hour of printing (Claude's estimate, not sliced).
+- [ ] [remote] Review the test flange (models/skeleton_twolayer.scad, flange = true; docs/img/flange_iso.png): printed with the tube, 2 mm TPU disc out to 58 mm radius, 3 M6 screw tabs at 120 degrees, 2 belt-loop film anchors (closed 12 x 2 mm window along the circumference; ribbon goes through, folds back over a bare contact wire, taped to itself). Adds roughly 25 g and an hour of printing (Claude's estimate, not sliced).
 

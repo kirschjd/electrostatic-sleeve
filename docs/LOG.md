@@ -45,3 +45,4 @@ What was tried and what happened. Newest at the bottom. Entries before Nov 11 20
 - **Nov 18.** Correction: a 30 degree bend of the 100 mm tube is about 35 mm of sideways movement at the top, not 52 mm, and the sweep's pure-bending push figures are not what a single push at the top reads. Push-test predictions recalculated in sim/README.md.
 - **Nov 18.** John's future note: a printed base for the tubes, with 3 screw tabs to fix it to a test platform and 2 knobs for anchoring film while wrapping.
 - **Nov 18.** Test flange designed as an option of the skeleton model, printed with the tube (John: simpler, and knobs make it inseparable anyway). Plywood board, M6 screws, knobs double as electrical contact points and stop the ribbons unwrapping.
+- **Nov 18.** Film knobs changed to closed belt loops, John's idea: ribbon fed through, folded back over the contact wire, taped to itself.

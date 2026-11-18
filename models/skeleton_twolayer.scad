@@ -35,11 +35,15 @@ flange_t  = 2.0;      // flange thickness (10 layers)
 tab_r     = 70;       // reach of the three screw tabs
 tab_w     = 18;
 screw_d   = 6.7;      // M6 clearance (6.4 + 0.3 shrink)
-knob_r    = 50;       // radius the two film knobs stand at (just outside the tube)
-knob_d    = 9;
-knob_h    = 14;
-slot_w    = 1.6;      // slot across each knob top: pinches a ribbon tail and a bare contact wire
-slot_d    = 8;
+knob_r    = 51;       // radius the two film anchors stand at (just outside the tube)
+// Each anchor is an upright loop, like a belt loop: a closed window runs through it along the
+// tube's circumference, so the ribbon tail leaving the tube goes straight through it. Fold the
+// tail back over a bare contact wire and tape it to itself.
+eye_w     = 12;       // window height = ribbon width + 2
+eye_gap   = 2.0;      // window thickness (radial) the ribbon passes through
+loop_wall = 2.0;      // wall each side of the window
+loop_len  = 10;       // length of the loop along the circumference
+tab_h     = 3;        // solid band below and above the window
 
 /* [Walls] */
 wall   = 0.84;        // two 0.42 lines
@@ -82,12 +86,19 @@ module base() {
                     translate([flange_r - 6, -tab_w / 2]) square([1, tab_w]);
                     translate([tab_r, 0]) circle(d = tab_w, $fn = 48);
                 }
-                for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, 0]) cylinder(d = knob_d, h = flange_t + knob_h, $fn = 48);
+                for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, 0]) eye_tab();
             }
             for (k = [0 : 2]) rotate(k * 120) translate([tab_r, 0, -1]) cylinder(d = screw_d, h = flange_t + 2, $fn = 40);
-            for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, flange_t + knob_h - slot_d]) rotate(90) translate([-knob_d, -slot_w / 2, 0]) cube([2 * knob_d, slot_w, slot_d + 1]);
+            for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, 0]) eye_window();
         }
     }
+}
+loop_t = eye_gap + 2 * loop_wall;
+module eye_tab() {          // the loop's outer block; local x = radial, y = along the circumference
+    translate([-loop_t / 2, -loop_len / 2, 0]) cube([loop_t, loop_len, flange_t + tab_h + eye_w + tab_h]);
+}
+module eye_window() {       // the window, open at both ends along the circumference
+    translate([-eye_gap / 2, -loop_len / 2 - 1, flange_t + tab_h]) cube([eye_gap, loop_len + 2, eye_w]);
 }
 module cap()  { translate([0, 0, (flange ? flange_t : base_t) + length]) linear_extrude(cap_t) ring2d(rB_in - 0.5, rA_out); }
 
