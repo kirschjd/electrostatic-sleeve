@@ -8,7 +8,7 @@
 // Export parts separately and let the slicer join them:  -D 'part="A"' | "B" | "base" | "cap"
 // Units: mm. Print upright, no supports.
 
-part   = "preview";   // "A" | "B" | "base" | "cap" | "preview" | "section"
+part   = "preview";   // "A" | "B" | "base" | "cap" | "preview" | "section"   ("base" includes the flange when flange = true)
 style  = "double";    // "double" | "braid"
 
 /* [Size] */
@@ -27,6 +27,19 @@ a_B     = 8;          // base circle (smaller keeps a faster-turning layer print
 turns_B = 2;          // "double" only; the braid always uses 1
 rB_in   = 24;
 rB_out  = 33;
+
+/* [Test flange: fixes the tube to a board and anchors the film]  */
+flange    = false;    // true = the base becomes a wide flange with screw tabs and two film knobs
+flange_r  = 58;       // flange outer radius
+flange_t  = 2.0;      // flange thickness (10 layers)
+tab_r     = 70;       // reach of the three screw tabs
+tab_w     = 18;
+screw_d   = 6.7;      // M6 clearance (6.4 + 0.3 shrink)
+knob_r    = 50;       // radius the two film knobs stand at (just outside the tube)
+knob_d    = 9;
+knob_h    = 14;
+slot_w    = 1.6;      // slot across each knob top: pinches a ribbon tail and a bare contact wire
+slot_d    = 8;
 
 /* [Walls] */
 wall   = 0.84;        // two 0.42 lines
@@ -53,14 +66,30 @@ module layer2d(n, a, r1, r2, mirrored, phase) {
         if (mirrored) mirror([0, 1, 0]) arc2d(a, r1, r2, wall); else arc2d(a, r1, r2, wall);
 }
 module twisted(turns) {
-    translate([0, 0, base_t]) linear_extrude(length, twist = -hand * 360 * turns, slices = ceil(length * 2), convexity = 10) children();
+    translate([0, 0, flange ? flange_t : base_t]) linear_extrude(length, twist = -hand * 360 * turns, slices = ceil(length * 2), convexity = 10) children();
 }
 module ring2d(ri, ro) { difference() { circle(r = ro, $fn = 160); circle(r = ri, $fn = 160); } }
 
 module A() { twisted(1) layer2d(n_A, a_A, rA_in, rA_out, false, 0); }
 module B() { twisted(tB) layer2d(n_B, a_B, rB_in, rB_out, style == "braid", 180 / n_B); }
-module base() { linear_extrude(base_t) ring2d(rB_in - 0.5, rA_out); }
-module cap()  { translate([0, 0, base_t + length]) linear_extrude(cap_t) ring2d(rB_in - 0.5, rA_out); }
+module base() {
+    if (!flange) linear_extrude(base_t) ring2d(rB_in - 0.5, rA_out);
+    else {
+        difference() {
+            union() {
+                linear_extrude(flange_t) ring2d(rB_in - 0.5, flange_r);
+                for (k = [0 : 2]) rotate(k * 120) linear_extrude(flange_t) hull() {
+                    translate([flange_r - 6, -tab_w / 2]) square([1, tab_w]);
+                    translate([tab_r, 0]) circle(d = tab_w, $fn = 48);
+                }
+                for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, 0]) cylinder(d = knob_d, h = flange_t + knob_h, $fn = 48);
+            }
+            for (k = [0 : 2]) rotate(k * 120) translate([tab_r, 0, -1]) cylinder(d = screw_d, h = flange_t + 2, $fn = 40);
+            for (k = [0 : 1]) rotate(60 + k * 180) translate([knob_r, 0, flange_t + knob_h - slot_d]) rotate(90) translate([-knob_d, -slot_w / 2, 0]) cube([2 * knob_d, slot_w, slot_d + 1]);
+        }
+    }
+}
+module cap()  { translate([0, 0, (flange ? flange_t : base_t) + length]) linear_extrude(cap_t) ring2d(rB_in - 0.5, rA_out); }
 
 if (part == "A") A();
 else if (part == "B") B();
