@@ -10,3 +10,5 @@ Tags: `[claude]` Claude alone · `[remote]` needs John, phone is enough · `[hom
 - [ ] [remote] Say what blades are on hand (utility-knife blades assumed) and how wide the first ribbon should be (10 mm drawn). blocks: printing the slitter
 - [ ] [home] Weigh a measured piece of film (1 m x 0.5 m: about 17 g at 25 µm, about 8 g at 12 µm). blocks: choosing a higher-voltage supply
 - [ ] [home] Read or photograph the markings on the high-voltage kit (part number, current rating).
+- [ ] [claude] Future: design a printed base for the skeleton tubes (John, Nov 18): wider than the tube, 3 tabs for screws to fix it to a test platform, and 2 knobs to anchor film while wrapping. Open before designing: printed as part of the tube or as a separate clamp; screw size (M6 is the workshop default); what the test platform is; whether each knob is also where ribbon A's and ribbon B's electrical contact goes.
+
