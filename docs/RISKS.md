@@ -21,3 +21,5 @@ Every known problem, rated. **Killer** = ends the path if true. **Overcomable** 
 | Two-material TPU print quality | Overcomable but too costly | A quarter of arcs failed, stringing; dozens of iterations expected | Closed: decision 4 |
 | Bending needs narrow film, strength needs wide overlap | Unknown; a possible killer for the goal as drafted | `bend_check.py`: only ribbon about 10 mm wide bends 45 degrees without kinking. `LAYOUTS.md`: 10 mm of overlap holds the sleeve's own weight on observed clamping, not 50 g | Measure real clamping shear on a small flat coupon; or change tube diameter, tip load or bend angle |
 | Winding a narrow spiral is too hard to assemble | Unknown, leaning killer by hand | Scored outside the budget. Strength on observed clamping needs 8 to 12 courses of about 15 turns each | A winding jig, a wider tube, or higher measured clamping |
+| The simulator's absolute stiffness is about 10 times too low | Unknown cause | First push tests: double 5 N and braid 15 N at 10 mm against 0.4 N and 1.5 N predicted; ranking roughly right | Check material stiffness, how joints are modelled, walls touching, and the test load case |
+
