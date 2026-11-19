@@ -83,7 +83,8 @@ class Model:
 
     def load_test(self, kind, values, clamp_h=1e-6, imperfection=0.02, seed=0, log=print, tol=1e-6,
                   free_twist=False):
-        """kind 'bend': values are angles in degrees. kind 'squash': values are shortenings in mm."""
+        """kind 'bend': angles in degrees. 'squash': shortenings in mm. 'push': sideways moves of the top in mm
+        (the top may tilt and shift up or down, like a hand push at the top)."""
         from newton import Problem, solve
         X = self.X
         z = X[:, 2]
@@ -98,7 +99,7 @@ class Model:
         x[free] += imperfection * rng.standard_normal((len(free), 3))   # breaks symmetry so buckling can start
         ez = np.array([0.0, 0.0, 1.0])
         ntw = 1 if free_twist else 0
-        nfix = 3 if kind == 'bend' else 2
+        nfix = {'bend': 3, 'squash': 2, 'push': 3}[kind]   # push: x, z shift and tilt about x are free
 
         def make_cap(val):
             def cap(p):
@@ -113,11 +114,20 @@ class Model:
                     J[:, :, :3] = np.eye(3)
                     if free_twist:
                         J[:, :, 3] = np.cross(ez, rz) @ Rx.T
-                else:
+                elif kind == 'squash':
                     pos = c0 + np.array([p[0], p[1], -val]) + rz
                     J[:, 0, 0] = 1; J[:, 1, 1] = 1
                     if free_twist:
                         J[:, :, 2] = np.cross(ez, rz)
+                else:                                   # push: top moved sideways by val in y, free to tilt
+                    th = p[2]
+                    Rx = np.array([[1, 0, 0], [0, np.cos(th), -np.sin(th)], [0, np.sin(th), np.cos(th)]])
+                    dRx = np.array([[0, 0, 0], [0, -np.sin(th), -np.cos(th)], [0, np.cos(th), -np.sin(th)]])
+                    pos = c0 + np.array([p[0], val, p[1]]) + rz @ Rx.T
+                    J[:, 0, 0] = 1; J[:, 2, 1] = 1
+                    J[:, :, 2] = rz @ dRx.T
+                    if free_twist:
+                        J[:, :, 3] = np.cross(ez, rz) @ Rx.T
                 return pos, J
             return cap
 
@@ -147,8 +157,10 @@ class Model:
             if kind == 'bend':
                 c = c0 + params[:3]
                 load = float(np.sum(np.cross(pos - c, g[top])[:, 0]))      # moment about x, N*mm
-            else:
+            elif kind == 'squash':
                 load = float(-g[top][:, 2].sum())                            # push needed to hold it down, N
+            else:
+                load = float(g[top][:, 1].sum())                             # sideways push needed, N
             twist = float(np.degrees(params[nfix])) if free_twist else 0.0
             loc = self.localisation(x, zb + clamp_h, zt - clamp_h)
             emax, emin = peak_strain(self.mesh, x)
