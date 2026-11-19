@@ -9,4 +9,4 @@ Only what John has stated. Anything not listed is a purchase. (The cross-project
 | Filament | Conductive TPU, insulating TPU, PLA, PETG *(from the print history)* | Amounts |
 | Printer | Bambu P2S, via `~/Projects/3d-printing` | |
 | Force meter | John has one (used Nov 12) | Range and resolution |
-| Insulating TPU (green) | Printed with the generic TPU profile, external spool | Brand. If Bambu TPU 95A or 95A HF: Young's modulus 9.2 to 9.8 MPa in the layer plane, 7.4 to 7.8 MPa across layers; tensile strength 22 to 30 MPa; elongation over 480 % (Bambu data sheets V3.0 and V1.0) |
+| Insulating TPU (green) | Unbranded TPU 95A, green, 1.75 mm, 1 kg (spool label, Nov 18). Label: 190 to 210 °C at 50 to 80 mm/s, 210 to 230 °C at 80 to 120 mm/s; bed 50 to 60 °C | Maker and stiffness: no data sheet. Stiffness is being fitted from push tests; typical 95A TPUs are 10 to 30 MPa |
