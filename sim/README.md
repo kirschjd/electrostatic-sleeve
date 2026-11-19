@@ -12,7 +12,7 @@ Material: Bambu TPU 95A (HF) data sheet, Young's modulus 9.2 to 9.8 MPa in the l
 
 Not modelled yet: walls touching each other (self-contact), the film, and the difference between in-plane and across-layer stiffness.
 
-Status (Nov 17 2026): core checks pass (gradients, stretching, cantilever bending). Not yet calibrated against any print, so its results are not trusted for design decisions.
+Status (Nov 18 2026): core checks pass. First calibration against two prints (docs/calibration_2026-11-18.md): with TPU at about 26 MPa and fused joints the simulator is within about 1.5 times of the measured slopes; the hand-push readings carry an offset the simulator does not, so a hanging-weight test is next. Rankings between designs are more trustworthy than absolute forces.
 
 ## Calibration measurements (John, at home)
 
